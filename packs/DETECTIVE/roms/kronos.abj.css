@@ -1,0 +1,277 @@
+/* DETECTIVE / kronos.abj — ABUJO's detective log book flourishes (skinunify 20261119).
+ * Moved here from ABUJO rom/skins/detective.css: the skin now owns them, so they show only while
+ * DETECTIVE is the painted skin and leave nothing behind when you switch away.
+ * Colors are tokens: --dex-* (shared) and --det-* (this pack, defined in roms/_all.css).
+ * Classes are ABUJO's abj-* names. Edit freely; the desk and ABUJO pick it up on reload. */
+
+/* ABUJO tokens that DETECTIVE pins beyond the shared mapping in the app stylesheet */
+:root[data-dsc-skin] {
+  --abj-dot: var(--det-dot);
+  --abj-today: var(--det-today);
+  --abj-brass: var(--det-red);
+}
+
+:root[data-dsc-skin] .abj-house,
+:root[data-dsc-skin] .abj-status,
+:root[data-dsc-skin] .abj-kicker,
+:root[data-dsc-skin] .abj-fld-label,
+:root[data-dsc-skin] .abj-label-text,
+:root[data-dsc-skin] .abj-wd,
+:root[data-dsc-skin] .abj-count,
+:root[data-dsc-skin] .abj-face-date,
+:root[data-dsc-skin] .abj-pri-word,
+:root[data-dsc-skin] .abj-title-sub,
+:root[data-dsc-skin] .abj-box-label,
+:root[data-dsc-skin] .abj-mc-head,
+:root[data-dsc-skin] .abj-wk-wd {
+  font-family: var(--dex-font); letter-spacing: 0.16em; font-weight: 700;
+}
+
+/* ── chrome: the shared shell (dex-shell.css) paints the manila band from DETECTIVE's role
+ * answers in roms/_all.css (skinroles 20261119), so every rom wears it, not only ABUJO ── */
+
+/* ── masthead + view tabs (manila folder tabs) ── */
+:root[data-dsc-skin] #when-label { font: 700 15px var(--dex-font); letter-spacing: 0.08em; text-transform: uppercase; }
+:root[data-dsc-skin] .abj-views { box-shadow: inset 0 -1.25px 0 color-mix(in srgb, var(--dex-ink) 60%, transparent); padding-bottom: 0; margin-bottom: 12px; }
+:root[data-dsc-skin] .abj-seg-quiet button { background: color-mix(in srgb, var(--det-tab-2) 80%, transparent); }
+/* buttons and folder tabs: the shared .dex-btn / .dex-tabs from roles */
+
+/* ── paper: aged index stock. left = graph (case notes), right = ruled log ── */
+:root[data-dsc-skin] .abj-page,
+:root[data-dsc-skin] .abj-bujo.abj-page,
+:root[data-dsc-skin] #stage > .abj-tasks,
+:root[data-dsc-skin] .abj-stage-main > .abj-tasks,
+:root[data-dsc-skin] .abj-tracker {
+  background-color: var(--abj-paper);
+  background-image:
+    linear-gradient(90deg, transparent 9px, var(--det-margin) 9px 10px, transparent 10px 12px, var(--det-margin) 12px 13px, transparent 13px),
+    repeating-linear-gradient(to bottom, transparent 0 21px, var(--det-blue) 21px 22px);
+  background-size: auto; background-position: 0 6px;
+}
+:root[data-dsc-skin] .abj-bujo .abj-page-left,
+:root[data-dsc-skin] .abj-bujo.abj-page.abj-month-page {
+  background-image:
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--det-brass) 13.3%, transparent), transparent 45%),
+    linear-gradient(var(--det-blue-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--det-blue-soft) 1px, transparent 1px);
+  background-size: auto, 14px 14px, 14px 14px;
+  background-position: 0 0, 6px 6px, 6px 6px;
+}
+:root[data-dsc-skin] .abj-bujo .abj-page-right {
+  background-image:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--det-brass) 9.4%, transparent), transparent 40%),
+    linear-gradient(90deg, transparent 9px, var(--det-margin) 9px 10px, transparent 10px 12px, var(--det-margin) 12px 13px, transparent 13px),
+    repeating-linear-gradient(to bottom, transparent 0 21px, var(--det-blue) 21px 22px);
+  background-position: 0 0, 0 0, 0 8px;
+}
+:root[data-dsc-skin] .abj-bujo { box-shadow: 0 1px 0 var(--det-kraft-edge), 0 10px 26px color-mix(in srgb, var(--det-shadow-deep) 25.1%, transparent); }
+:root[data-dsc-skin] .abj-bujo .abj-page-left { border-right-color: var(--det-kraft-2); }
+:root[data-dsc-skin] .abj-bujo .abj-page,
+:root[data-dsc-skin] .abj-bujo.abj-page { position: relative; }
+
+/* paperclip on the day + week spreads (top-left page) */
+:root[data-dsc-skin] .abj-bujo .abj-page-left::before {
+  content: ""; position: absolute; z-index: 2; top: -9px; left: 26px; width: 11px; height: 34px; pointer-events: none;
+  border: 1.6px solid var(--det-graphite); border-radius: 6px; border-bottom-color: var(--det-steel);
+  box-shadow: inset 0 0 0 2px transparent, 1px 1px 1px color-mix(in srgb, var(--dex-shadow-tint) 13.3%, transparent);
+}
+:root[data-dsc-skin] .abj-bujo .abj-page-left::after {
+  content: ""; position: absolute; z-index: 2; top: -3px; left: 29px; width: 5px; height: 24px; pointer-events: none;
+  border: 1.4px solid var(--det-graphite); border-top: 0; border-radius: 0 0 4px 4px;
+}
+
+/* OPEN / FILED stamp on the day log: FILED once every entry on the page is ticked */
+:root[data-dsc-skin] .abj-spread-day .abj-page-right:has(.abj-face)::after {
+  content: "OPEN"; position: absolute; z-index: 1; top: 4px; right: 12px; pointer-events: none;
+  padding: 2px 8px 1px; font: 700 13px/1.2 var(--dex-font); letter-spacing: 0.3em; color: var(--det-red);
+  border: 2px solid var(--det-red); border-radius: 3px; transform: rotate(-8deg); opacity: 0.55;
+  box-shadow: inset 0 0 0 1px var(--dex-paper), inset 0 0 0 2.25px color-mix(in srgb, var(--det-red) 53.3%, transparent);
+}
+:root[data-dsc-skin] .abj-spread-day .abj-page-right:has(.abj-face):not(:has(.abj-face:not(.done)))::after { content: "FILED"; opacity: 0.7; }
+
+/* ── title block: LOG ENTRY header + typed day ── */
+:root[data-dsc-skin] .abj-title-words::before {
+  content: "BIG CASE DETECTIVE AGENCY \00B7  LOG ENTRY"; display: block; margin-bottom: 6px;
+  font: 700 8.5px/1 var(--dex-font); letter-spacing: 0.24em; color: var(--det-red);
+}
+:root[data-dsc-skin] .abj-script-title {
+  font: 700 30px/1.05 var(--dex-font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--abj-ink);
+  text-shadow: 0.4px 0 0 color-mix(in srgb, var(--dex-ink) 60%, transparent), -0.3px 0.2px 0 color-mix(in srgb, var(--dex-ink) 33.3%, transparent);
+}
+:root[data-dsc-skin] .abj-title-sub::before { content: "CASE NO. "; color: var(--det-red); }
+:root[data-dsc-skin] .abj-month-head .abj-title-sub::before { content: "CASE YEAR "; }
+:root[data-dsc-skin] .abj-minical { font-family: var(--dex-font); }
+:root[data-dsc-skin] .abj-mc-day.in-week { background: color-mix(in srgb, var(--det-today) 53.3%, transparent); }
+:root[data-dsc-skin] .abj-mc-day.is-today { outline-color: var(--det-red); }
+
+/* ── boxes = index cards with a manila tab ── */
+:root[data-dsc-skin] .abj-box {
+  border: 1px solid color-mix(in srgb, var(--dex-ink) 80%, transparent); border-radius: 1px;
+  background: linear-gradient(color-mix(in srgb, var(--det-stock) 90.2%, transparent), color-mix(in srgb, var(--det-stock-2) 90.2%, transparent));
+  box-shadow: 1px 1px 0 var(--det-rule-2), 0 2px 6px color-mix(in srgb, var(--det-umber-2) 7.8%, transparent);
+}
+:root[data-dsc-skin] .abj-box > .abj-box-label { margin: -22px 0 8px -1px; line-height: 1; }
+:root[data-dsc-skin] .abj-box > .abj-box-label .abj-label-text {
+  padding: 4px 10px 3px; font-size: 8.5px; letter-spacing: 0.2em; color: var(--det-umber-3);
+}
+:root[data-dsc-skin] .abj-box > .abj-box-label .abj-label-text::before {
+  left: 0; right: 0; top: 0; bottom: 0; transform: none; opacity: 1; border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, var(--det-manila-hi), var(--det-manila)) !important;
+  border: 1px solid color-mix(in srgb, var(--dex-ink) 80%, transparent); border-bottom: 0;
+}
+:root[data-dsc-skin] .abj-bujo .abj-page { gap: 22px; padding-top: 30px; }
+:root[data-dsc-skin] .abj-box-grid { row-gap: 24px; }
+:root[data-dsc-skin] .abj-label-text::before { background: color-mix(in srgb, var(--det-today) 60%, transparent); transform: rotate(-0.5deg); }
+:root[data-dsc-skin] .abj-box-note,
+:root[data-dsc-skin] .abj-box-blank { color: var(--abj-muted); font-style: italic; }
+
+/* tally: CASES CLOSED */
+:root[data-dsc-skin] .abj-tally .abj-box-label .abj-label-text { font-size: 0; }
+:root[data-dsc-skin] .abj-tally .abj-box-label .abj-label-text::after { content: "CASES CLOSED"; font-size: 8.5px; }
+:root[data-dsc-skin] .abj-tally-num { font: 700 26px/1.1 var(--dex-font); letter-spacing: 0.06em; }
+:root[data-dsc-skin] .abj-tally-dots { color: var(--det-red); letter-spacing: 4px; }
+
+/* day / week cells */
+:root[data-dsc-skin] .abj-daynum { font: 700 16px/1 var(--dex-font); }
+:root[data-dsc-skin] .abj-daybox.is-today .abj-daynum,
+:root[data-dsc-skin] .abj-wk-half.is-today .abj-daynum,
+:root[data-dsc-skin] .abj-cell.today .abj-num {
+  background: none; color: var(--det-red); box-shadow: 0 0 0 1.25px var(--det-red); border-radius: 50%; padding: 2px 5px;
+}
+:root[data-dsc-skin] .abj-daybox-head .abj-label-text::before { background: color-mix(in srgb, var(--det-today) 53.3%, transparent) !important; }
+
+/* ── entries: ink lines, tiny dot bullets ── */
+:root[data-dsc-skin] .abj-face { border-bottom: 1px dotted color-mix(in srgb, var(--dex-ink) 12.2%, transparent); }
+:root[data-dsc-skin] .abj-face-title { font-size: 14px; }
+:root[data-dsc-skin] .abj-face.is-open .abj-face-title { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--det-today) 80%, transparent) 55%); }
+:root[data-dsc-skin] .abj-face.done .abj-face-title { color: var(--det-pencil); text-decoration-color: var(--det-red); text-decoration-thickness: 1px; }
+:root[data-dsc-skin] .abj-pill { font-family: var(--dex-font); font-size: 9.5px; border-radius: 2px; padding: 0 5px; letter-spacing: 0.06em; }
+:root[data-dsc-skin] input[type="checkbox"] { border-color: var(--abj-ink); background: var(--det-stock); }
+:root[data-dsc-skin] input[type="checkbox"]:hover { background: var(--det-manila); }
+:root[data-dsc-skin] input[type="checkbox"]:checked::after { border-color: var(--det-red); }
+
+/* Tagged cases (tags: three, soft-chore, must). Display only; text/tags/ids are never changed.
+   Full case-entry look on the day page and in Lists; a compact one-line look in week boxes. */
+:root[data-dsc-skin] .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) { position: relative; }
+:root[data-dsc-skin] .abj-face[data-tags~="three"] { background: linear-gradient(90deg, color-mix(in srgb, var(--det-manila) 40%, transparent), color-mix(in srgb, var(--det-manila) 13.3%, transparent) 70%, transparent); border-left: 2px solid var(--det-kraft); }
+:root[data-dsc-skin] .abj-face[data-tags~="must"] { border-left: 2px double var(--det-red); background: linear-gradient(90deg, color-mix(in srgb, var(--det-red) 7.1%, transparent), transparent 70%); }
+:root[data-dsc-skin] .abj-face[data-tags~="soft-chore"] { border-left: 1px dashed var(--det-kraft); }
+:root[data-dsc-skin] .abj-face.lite:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) { padding-left: 5px; }
+/* compact (week etc.): one line, case name typed, action in ink */
+:root[data-dsc-skin] .abj-face-title.is-case .abj-case-name { font: 700 11px/1.3 var(--dex-font); letter-spacing: 0; color: var(--abj-ink); }
+:root[data-dsc-skin] .abj-face-title.is-case .abj-case-act { font: 13px/1.3 var(--abj-hand); color: var(--abj-ink-soft); }
+:root[data-dsc-skin] .abj-face.done .abj-face-title.is-case .abj-case-name,
+:root[data-dsc-skin] .abj-face.done .abj-face-title.is-case .abj-case-act { color: var(--det-pencil); }
+
+/* full entries: day page + Lists */
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) { align-items: flex-start; padding: 5px 4px 5px 6px; margin: 2px 0; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) input[type="checkbox"] { margin-top: 13px; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) .abj-face-title { display: flex; flex-direction: column; gap: 1px; white-space: normal; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) .abj-face-title::before { font: 700 7.5px/1.3 var(--dex-font); letter-spacing: 0.24em; color: var(--det-red); text-decoration: none; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) .abj-face-title.is-case .abj-case-name { font-size: 12.5px; white-space: normal; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]) .abj-face-title.is-case .abj-case-act { white-space: normal; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="three"] .abj-face-title::before { content: "CASE FILE"; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="must"] .abj-face-title::before { content: "\25F7  ON THE CLOCK"; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="soft-chore"] { padding-top: 3px; padding-bottom: 3px; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="soft-chore"] .abj-face-title { font-size: 12.5px; color: var(--abj-ink-soft); }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="soft-chore"] .abj-face-title::before { content: "SIDE JOB"; color: var(--det-kraft); }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="soft-chore"] input[type="checkbox"] { margin-top: 11px; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="soft-chore"] .abj-face-title.is-case .abj-case-name { font-size: 11.5px; }
+/* done: strike the words, not the little case label */
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]).done .abj-face-title.is-case { text-decoration: none; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]).done .abj-face-title.is-case .abj-case-name,
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]).done .abj-face-title.is-case .abj-case-act { text-decoration: line-through; text-decoration-color: var(--det-red); text-decoration-thickness: 1px; }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"]).done .abj-face-title::before { color: color-mix(in srgb, var(--det-red) 53.3%, transparent); }
+/* OPEN -> CLOSED / FILED stamp */
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face:is([data-tags~="three"], [data-tags~="soft-chore"], [data-tags~="must"])::after {
+  content: "OPEN"; flex: none; align-self: center; padding: 1px 4px 0;
+  font: 700 7.5px/1.3 var(--dex-font); letter-spacing: 0.22em; color: var(--det-red);
+  border: 1.25px solid var(--det-red); border-radius: 2px; transform: rotate(-6deg); opacity: 0.6;
+}
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="three"].done::after,
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="must"].done::after { content: "CLOSED"; opacity: 0.8; transform: rotate(4deg); }
+:root[data-dsc-skin] :is(.abj-spread-day, #stage .abj-tasks) .abj-face[data-tags~="soft-chore"].done::after { content: "FILED"; opacity: 0.8; transform: rotate(4deg); }
+
+/* month lines for case-tagged entries */
+:root[data-dsc-skin] .abj-mline[data-tags~="three"] .abj-bullet { border-radius: 1px; background: var(--det-manila); }
+:root[data-dsc-skin] .abj-mline[data-tags~="must"] .abj-bullet { border-color: var(--det-red) !important; }
+
+/* ── Case of the day (ABUJO builds it under every skin; this is the case-file dressing) ── */
+:root[data-dsc-skin] .abj-case-of-day { padding: 10px 10px 8px; transform: rotate(-0.6deg); }
+:root[data-dsc-skin] .abj-case-exhibit { max-width: var(--abj-exhibit-w); }
+:root[data-dsc-skin] .abj-case-exhibit { margin: 0; position: relative; }
+:root[data-dsc-skin] .abj-case-exhibit img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 5px solid var(--det-card); outline: 1px solid color-mix(in srgb, var(--dex-ink) 26.7%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--det-shadow) 20%, transparent); filter: sepia(0.18) contrast(1.02);
+}
+:root[data-dsc-skin] .abj-case-exhibit::before {
+  /* tape over the photo corner */
+  content: ""; position: absolute; z-index: 1; top: -6px; right: 18px; width: 54px; height: 13px; transform: rotate(6deg);
+  background: color-mix(in srgb, var(--det-tape) 85.1%, transparent); box-shadow: 0 0 0 0.5px var(--det-tape-edge);
+}
+:root[data-dsc-skin] .abj-case-slot {
+  margin-top: 6px; font: 700 8.5px/1.3 var(--dex-font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--abj-muted);
+}
+
+/* ── composer, drawer, forms ── */
+:root[data-dsc-skin] input:not([type="checkbox"]),
+:root[data-dsc-skin] select { background: var(--det-card); font-family: var(--dex-font); font-size: 12.5px; }
+:root[data-dsc-skin] input:focus,
+:root[data-dsc-skin] select:focus { box-shadow: 0 0 0 3px var(--det-today); }
+:root[data-dsc-skin] .abj-add-open:hover { color: var(--det-red); }
+:root[data-dsc-skin] .abj-ghost:hover { background: var(--det-manila-hi); }
+:root[data-dsc-skin] .abj-solid { background: var(--abj-ink); }
+:root[data-dsc-skin] .abj-drawer {
+  background-color: var(--abj-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 21px, var(--det-blue) 21px 22px);
+  background-size: auto; box-shadow: 0 12px 30px color-mix(in srgb, var(--det-shadow-deep) 25.1%, transparent);
+}
+:root[data-dsc-skin] .abj-drawer::before { background: var(--det-tape); opacity: 0.9; }
+:root[data-dsc-skin] .abj-drawer-head .abj-kicker::before { content: "LOG ENTRY \00B7  "; color: var(--det-red); }
+:root[data-dsc-skin] .abj-drawer-scrim { background: color-mix(in srgb, var(--dex-ink) 12.5%, transparent); }
+
+/* ── month + year: index cards / case folders ── */
+:root[data-dsc-skin] .abj-cell { border-width: 1px; border-radius: 1px; background: color-mix(in srgb, var(--det-stock) 80%, transparent); }
+:root[data-dsc-skin] .abj-cell.blank { background: transparent; border-color: color-mix(in srgb, var(--dex-ink-faint) 53.3%, transparent); }
+:root[data-dsc-skin] .abj-cell .abj-num { font: 700 13px var(--dex-font); }
+:root[data-dsc-skin] .abj-mline { font-size: 11px; }
+:root[data-dsc-skin] .abj-month-card {
+  border-width: 1px; border-radius: 2px 8px 2px 2px; background: linear-gradient(180deg, var(--det-manila-hi), var(--det-manila));
+  box-shadow: 1px 1px 0 var(--det-kraft-3);
+}
+:root[data-dsc-skin] .abj-month-card:hover { background: var(--det-manila-hi); }
+:root[data-dsc-skin] .abj-month-card strong { font: 700 15px var(--dex-font); letter-spacing: 0.14em; text-transform: uppercase; }
+:root[data-dsc-skin] .abj-month-card span { font-family: var(--dex-font); font-size: 11px; }
+
+/* ── lists / categories / trackers ── */
+:root[data-dsc-skin] #stage > h2,
+:root[data-dsc-skin] .abj-stage-main > h2 { font: 700 18px var(--dex-font); letter-spacing: 0.18em; text-transform: uppercase; }
+:root[data-dsc-skin] .abj-list-picks button,
+:root[data-dsc-skin] .abj-chip-pair button {
+  background: color-mix(in srgb, var(--det-tab) 80%, transparent); border-radius: 6px 6px 1px 1px; font: 700 11px var(--dex-font); letter-spacing: 0.08em;
+}
+:root[data-dsc-skin] .abj-list-picks button[aria-pressed="true"],
+:root[data-dsc-skin] .abj-chip-pair button[aria-pressed="true"] { background: var(--det-manila-hi); box-shadow: inset 0 -2px 0 var(--det-red); }
+:root[data-dsc-skin] .abj-list-tools,
+:root[data-dsc-skin] .abj-row-form,
+:root[data-dsc-skin] #stage > .abj-composer-wrap,
+:root[data-dsc-skin] .abj-composer-modal .abj-composer { background: var(--det-stock); border-width: 1px; border-radius: 1px; }
+:root[data-dsc-skin] .abj-add-side { background: var(--det-manila); border-color: var(--abj-ink); box-shadow: 1px 2px 0 color-mix(in srgb, var(--dex-shadow-tint) 13.3%, transparent); }
+:root[data-dsc-skin] .abj-add-side:hover { background: var(--det-manila-hi); color: var(--det-red); }
+:root[data-dsc-skin] .abj-add-side-label { font-family: var(--dex-font); }
+:root[data-dsc-skin] .abj-track-mini { background: color-mix(in srgb, var(--det-stock) 66.7%, transparent); }
+:root[data-dsc-skin] .abj-track-mini-count { font-family: var(--dex-font); }
+:root[data-dsc-skin] .abj-composer-modal .abj-composer {
+  background-color: var(--abj-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 21px, var(--det-blue) 21px 22px);
+  background-size: auto; box-shadow: 0 12px 30px color-mix(in srgb, var(--det-shadow-deep) 25.1%, transparent);
+}
+:root[data-dsc-skin] .abj-composer-modal .abj-kicker::before { content: "NEW ENTRY \00B7  "; color: var(--det-red); }
+:root[data-dsc-skin] .abj-row-form button[type="submit"] { background: var(--abj-ink); }
+:root[data-dsc-skin] .abj-empty { border-color: var(--det-kraft); color: var(--abj-muted); font-style: italic; }
+:root[data-dsc-skin] .abj-trk-mark { border-width: 1px; border-radius: 1px; background: color-mix(in srgb, var(--det-stock) 66.7%, transparent); }
+:root[data-dsc-skin] .abj-trk-mark .abj-num { font: 700 12px var(--dex-font); }
+:root[data-dsc-skin] .abj-trk-mark.on { background: var(--abj-ink); }
+:root[data-dsc-skin] .abj-trk-mark.today { box-shadow: 0 0 0 2px var(--det-red-soft); }
+:root[data-dsc-skin] .abj-hb-dot.on { background: var(--abj-ink); }
+:root[data-dsc-skin] .abj-hb-dot.is-today { box-shadow: 0 0 0 3px var(--det-today); }

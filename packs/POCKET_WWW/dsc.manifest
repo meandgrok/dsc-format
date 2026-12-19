@@ -1,0 +1,15 @@
+{
+  "code": "elle.www",
+  "name": "POCKET_WWW",
+  "version": 13,
+  "scheme": "light",
+  "builtin": false,
+  "set": "Pocket Go WWW chrome",
+  "preview": [
+    "#6e6e6e",
+    "#0000cd",
+    "#1a3aff",
+    "#d4d0c8",
+    "#111111"
+  ]
+}

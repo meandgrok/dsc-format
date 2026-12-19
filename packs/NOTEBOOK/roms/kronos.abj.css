@@ -1,0 +1,53 @@
+/* NOTEBOOK / kronos.abj — ABUJO wearing NOTEBOOK looks exactly like its own notebook (skinunify 20261119).
+ * The shared mapping in ABUJO's app stylesheet gets close; these pins restore every original value
+ * (washes, washi tape, tag palette) so NOTEBOOK and "Rom's own look" match pixel for pixel. */
+:root[data-dsc-skin] {
+  --abj-desk: #ece6dc;
+  --abj-desk-image: none;
+  --abj-paper: #fcfaf5;
+  --abj-dot: #d6cfc2;
+  --abj-ink: #26221e;
+  --abj-ink-soft: #4a443d;
+  --abj-muted: #8b8276;
+  --abj-faint: #bdb4a6;
+  --abj-rule: #e2dbcf;
+  --abj-today: #f6e7b8;
+  --abj-high: #b5544b;
+  --abj-med: #b9824a;
+  --abj-low: #6f8f75;
+  --abj-hand: "AbjHand", "Ink Free", "Segoe Print", "Comic Neue", "Bradley Hand", cursive;
+  --abj-script: "AbjScript", "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive;
+  --abj-sans: "Segoe UI", system-ui, sans-serif;
+  --abj-brass: #a0703f;
+  --abj-page-edge: #d4ccbf;
+  --abj-gutter: #d9d1c4;
+  --abj-shadow: #3a3024;
+  --abj-shadow-2: #26221e;
+  --abj-field: #fffefb;
+  --abj-card-hover: #fffbe9;
+  --abj-spine: #efe6d6;
+  --abj-tape-1: #f6d6d9;
+  --abj-tape-2: #f9e3e5;
+  --abj-tape-edge: #e8c3c7;
+  --abj-close-hover: #f6d6d9;
+  --abj-wash-1: #f6d6d9;
+  --abj-wash-2: #d7ead9;
+  --abj-wash-3: #f6e7b8;
+  --abj-wash-4: #d6e4f1;
+  --abj-wash-5: #e8dcf0;
+  --abj-wash-6: #f7dcc6;
+  --abj-wash-7: #d9ece9;
+  --abj-tag-1: #8c2f2f;
+  --abj-tag-2: #8a5a2a;
+  --abj-tag-3: #3d5c45;
+  --abj-tag-4: #2a4a6a;
+  --abj-tag-5: #5c3d6e;
+  --abj-tag-6: #6e4a32;
+  --abj-tag-7: #3d5a62;
+  --abj-tag-8: #8a3d55;
+  --abj-pri-high: #8c2f2f;
+  --abj-pri-medium: #8a5a2a;
+  --abj-pri-low: #3d5c45;
+  --abj-pri-none: #c4b49a;
+}
+/* the title bar: the shared shell paints it from NOTEBOOK's role answers (roms/_all.css) */

@@ -1,0 +1,52 @@
+/* PHOSPHOR_TERMINAL / cc.srf - the Surface desk under PHOSPHOR (phxskin 20261120).
+ * The desk is the dark glass with GC's scan rows and a faint phosphor grid; strip and dock are the
+ * chrome glass; the start menu is a terminal window (colors from the role answers in _all.css).
+ * Tokens only up top: a desk style the user picks still sets its own --srf-*
+ * on top of these. The tint follows the Surface's own pick (Settings > Skins > Phosphor). */
+:root {
+  --srf-paper: var(--phx-desk);
+  --srf-paper-deep: var(--phx-well);
+  --srf-grid: color-mix(in srgb, var(--phx-text) 5%, transparent);
+  --srf-grid-major: color-mix(in srgb, var(--phx-text) 10%, transparent);
+  --srf-ink: var(--phx-text);
+  --srf-mute: var(--phx-dim);
+  --srf-strip: var(--phx-chrome);
+  --srf-strip-ink: var(--phx-accent);
+  --srf-strip-rule: var(--phx-line);
+  --srf-radius: 0;
+  --srf-font: var(--dex-font);
+  --srf-font-chip: var(--dex-font);
+  --srf-cap-bg: var(--phx-chrome);
+  --srf-cap-ink: var(--phx-accent);
+  --srf-cap-rule: var(--phx-line);
+  --srf-plum: var(--phx-accent);
+  --srf-plum-hi: var(--phx-hot);
+  --srf-gold: var(--phx-cut);
+  --srf-gold-hi: var(--phx-hot);
+  --srf-gold-lo: var(--phx-dim);
+  --srf-win-shadow: var(--dex-win-shadow);
+  --phx-lit: 0 0 6px var(--phx-bloom);
+  --phx-lit-box: 0 0 10px var(--phx-glow);
+}
+:root[data-dsc-skin] {
+  /* the start menu glows a little, and so do the cards you hover */
+  --srf-m-glow: 18px;
+  --srf-m-glow-hover: 10px;
+  --srf-m-glow-mix: 22%;
+}
+/* strip and dock: the chrome glass with its rows */
+.srf-strip { background: var(--phx-bar-image), var(--phx-chrome); }
+.srf-dock { background: var(--phx-bar-image), var(--phx-chrome); }
+/* the find line: a prompt */
+.bm-search { position: relative; }
+.bm-search input { font-family: var(--dex-font); letter-spacing: 0.04em; caret-color: var(--phx-hot); }
+/* rom cards: outlined cells; their names in caps, lit on hover */
+.bm-tile .bm-name { text-transform: uppercase; letter-spacing: 0.06em; }
+.bm-tile:hover .bm-name, .bm-tile:focus-visible .bm-name { text-shadow: var(--phx-lit); }
+/* the window in front: inverse video with a block cursor after its name */
+.srf-pill.is-focus { box-shadow: var(--phx-lit-box); text-shadow: none; }
+.srf-pill.is-focus .srf-pill-name { text-transform: uppercase; letter-spacing: 0.06em; }
+.srf-pill.is-focus .srf-pill-name::after { content: "\2588"; margin-left: 0.3em; opacity: 0.8; }
+/* a minimized window's chip: a dim dashed slot */
+.srf-pill.is-min { color: var(--phx-dim); border-color: var(--phx-line); }
+.srf-pill.is-min .srf-pill-code { color: var(--phx-accent); background: transparent; }

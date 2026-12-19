@@ -1,0 +1,195 @@
+/* POCKET_WWW / elle.gls
+ * EXTENSION: MED-level Pocket Go WWW chrome (verbatim values from the original www.css):
+ * gray #6e6e6e frame, 1px bevels, chunky gray buttons, #d4d0c8 fields,
+ * navy #0000cd active/selection, white paper only on content panes,
+ * 3px radius max, JetBrains Mono / Courier New. Tokens.css values are unchanged.
+ */
+
+/* --- shared WWW chrome --- */
+html, body, button, input, select, textarea, .chip, .bar, .title {
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+body {
+  background: #6e6e6e;
+  color: #111;
+}
+header[data-deck-chrome],
+.dex-cap,
+.title-bar {
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  background-color: #0000cd;
+  border-bottom: 1px solid #0000cd;
+  color: #fff;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  font-weight: 700;
+}
+header[data-deck-chrome] .title,
+header[data-deck-chrome] .chip,
+.dex-cap .title {
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  color: #fff;
+}
+.chip,
+header[data-deck-chrome] .chip,
+[data-deck-menu] {
+  background: #4a4a4a;
+  color: #fff;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff33, inset -1px -1px 0 #00000044;
+}
+.chip:hover,
+header[data-deck-chrome] .chip:hover,
+[data-deck-menu]:hover {
+  background: #5a5a5a;
+}
+.bar,
+.toolbar,
+.mast,
+.pn-bar,
+.chapter-bar,
+.status,
+footer {
+  background: #6e6e6e;
+  color: #111;
+  border-color: #00000044;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+button,
+.btn,
+input[type="button"],
+input[type="submit"],
+.ghost {
+  background: #8a8a8a;
+  color: #1a1a1a;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+button:hover,
+.btn:hover,
+.ghost:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+  background: #c0c0c0;
+  color: #111;
+}
+button.is-on,
+button[aria-pressed="true"],
+.btn.is-on,
+input[type="submit"] {
+  background: #0000cd;
+  color: #fff;
+  border-color: #000088;
+  box-shadow: inset 1px 1px 0 #ffffff44, inset -1px -1px 0 #00000055;
+}
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+input:not([type]),
+textarea,
+select {
+  background: #d4d0c8;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #00000022, inset -1px -1px 0 #ffffff88;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+  background: #ebe6dc;
+  border-color: #0000cd;
+  outline: none;
+  box-shadow: inset 1px 1px 0 #00000018, 0 0 0 1px #0000cd55;
+}
+::selection {
+  background: #0000cd;
+  color: #fff;
+}
+.ctx-menu,
+.menu,
+[data-deck-menu-pop],
+.dsc-pick-menu {
+  background: gray;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 0;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+.ctx-menu button:hover,
+.menu button:hover,
+.dsc-pick-menu button:hover,
+[data-deck-menu-pop] button:hover {
+  background: #0000cd;
+  color: #fff;
+}
+
+/* content panes stay white paper */
+.sheet,
+.paper,
+.page,
+.preview,
+.stage,
+.editor,
+.doc,
+.note,
+.canvas,
+.workspace,
+.ide-stage,
+.wbs-canvas,
+.report,
+.article {
+  background: #ffffff;
+  color: #111;
+}
+aside,
+.shelf,
+.sidebar,
+.rail,
+.nav,
+.list,
+.panel {
+  background: #d4d0c8;
+  color: #111;
+  border-color: #00000066;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+
+/* existing token bridges (kept) */
+/* POCKET_WWW / elle.gls */
+/* elle.gls — Glass Compost house colors follow the active system skin.
+ * Overrides --bg/--text/etc. even when a data-house palette is set.
+ */
+html[data-theme]:not([data-theme="native"]),
+html[data-theme]:not([data-theme="native"]) body.bench {
+  --bg: var(--dex-well);
+  --panel: var(--dex-panel);
+  --panel2: var(--dex-panel-mid);
+  --line: var(--dex-ghost-rule);
+  --text: var(--dex-ink);
+  --dim: var(--dex-mute);
+  --accent: var(--dex-accent);
+  --you: var(--dex-ink);
+  --asst: var(--dex-mute-hi);
+  --chrome: var(--dex-cap-bg);
+  --scroll: var(--dex-scroll-thumb);
+  --scroll-hi: var(--dex-scroll-thumb-hover);
+}
+html[data-theme]:not([data-theme="native"]) .b-chrome {
+  background: var(--dex-cap-bg);
+  color: var(--dex-cap-ink);
+  border-color: var(--dex-cap-rule);
+}

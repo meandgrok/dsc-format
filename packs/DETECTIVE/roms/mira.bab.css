@@ -1,0 +1,19 @@
+/* DETECTIVE / mira.bab
+ * Flourish only: a manila evidence tab on the book nameplate.
+ * Surfaces, cloth and paper come from BAB's :root[data-dsc-skin] map.
+ */
+:root[data-dsc-skin="kronos.det"] .pn-book-plate {
+  position: relative;
+}
+:root[data-dsc-skin="kronos.det"] .pn-book-plate::after {
+  content: "";
+  position: absolute;
+  top: -0.28rem;
+  right: 0.45rem;
+  width: 0.72rem;
+  height: 0.38rem;
+  background: var(--dex-role-slip, var(--dex-role-card));
+  border: 1px solid var(--dex-role-edge);
+  border-bottom: none;
+  pointer-events: none;
+}

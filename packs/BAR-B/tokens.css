@@ -1,0 +1,732 @@
+/* BAR-B.dsc / tokens.css - cc.brb, the glossy doll-box skin (barb 20261126).
+ * Hot pink, bubblegum and white plastic with a champagne-chrome lip, gold hang-tabs and a few sparkles.
+ * Same canonical token list as DEX_DARK (all 87), then an answer for every --dex-role-*.
+ * Three colorways ("Box"): DAY (default, the light one), NIGHT and HOT. Each tint only swaps the --brb-* palette below;
+ * everything else (core tokens, roles) is built from it, so the three retint together.
+ *   day   blush showroom floor, white plastic windows, berry ink.
+ *   night a dark magenta showroom; cards, slips, menus and the page stay white, like the doll left in the window.
+ *   hot   saturated hot pink is the fill (desk, bars, panels); pearl ink on pink, terminal-style coverage. The writing
+ *         page, the hang-tag undo toast stay light sheets.
+ * dsc-load.js reads --dex-tints and puts the picked one on <html data-dsc-tint="...">; the first one listed is the default.
+ * Nothing is fetched from anywhere: faces come from the system (see --brb-font-*). Literal colors live here only.
+ * Accent tokens also sit under html[data-maker] so maker accents don't recolor the set (and roms/_all.css sets
+ * --dex-makers: off). Red is only the detective house color; remove-hover stays a quiet wash; TPS stays neutral gray. */
+
+:root {
+  --dex-tints: day night hot;
+  --dex-tint-label: "Box";
+}
+
+/* ---------- the palette (every key in every colorway) ---------- */
+/* DAY (default): the doll box open in daylight */
+:root,
+:root[data-dsc-tint="day"] {
+  --brb-app: #FFF8FB;
+  --brb-table: #F6D4E4;
+  --brb-surface: #FFF8FB;
+  --brb-panel: #F8E4EE;
+  --brb-panel-ink: #3B1A2C;
+  --brb-panel-head: #7A5366;
+  --brb-panel-hi: #FFFFFF;
+  --brb-panel-mid: #F8E4EE;
+  --brb-well: #F6E6EE;
+  --brb-chrome: #FFFFFF;
+  --brb-chrome-ink: #3B1A2C;
+  --brb-card: #FFFFFF;
+  --brb-card-ink: #3B1A2C;
+  --brb-paper: #FFF8FB;
+  --brb-paper-deep: #F8E4EE;
+  --brb-cab-head: #FCEBF4;
+  --brb-cab-head-ink: #7A5366;
+  --brb-cab-label: #7A5366;
+  --brb-slip: #FFFFFF;
+  --brb-slip-ink: #3B1A2C;
+  --brb-pop: #FFFFFF;
+  --brb-pop-ink: #3B1A2C;
+  --brb-sub: #FFF5F9;
+  --brb-sub-ink: #3B1A2C;
+  --brb-field: #F6E6EE;
+  --brb-field-ink: #3B1A2C;
+  --brb-field-edge: color-mix(in srgb, #3B1A2C 18%, transparent);
+  --brb-btn: #FFFFFF;
+  --brb-btn-ink: #3B1A2C;
+  --brb-btn-edge: color-mix(in srgb, #C5BDC2 80%, #3B1A2C 8%);
+  --brb-btn-hover: #FCE4F1;
+  --brb-btn-active: #F8D2E6;
+  --brb-primary: #BE1476;
+  --brb-primary-ink: #FFF8FB;
+  --brb-primary-hover: #9B0E60;
+  --brb-primary-edge: #F7F4F6;
+  --brb-chip: #BE1476;
+  --brb-chip-ink: #FFF8FB;
+  --brb-chip-edge: #F7F4F6;
+  --brb-cap: #FFFFFF;
+  --brb-cap-ink: #3B1A2C;
+  --brb-cap-edge: color-mix(in srgb, #C5BDC2 80%, #3B1A2C 10%);
+  --brb-cap-hover: #FCE4F1;
+  --brb-cap-close: #7A2458;
+  --brb-cap-close-ink: #FFF8FB;
+  --brb-mute: #7A5366;
+  --brb-faint: #7C5769;
+  --brb-on-app: #3B1A2C;
+  --brb-on-app-mute: #7A5366;
+  --brb-on-app-faint: #7C5769;
+  --brb-hot: #E0218A;
+  --brb-hot-hi: #F14BA3;
+  --brb-hot-lo: #BE1476;
+  --brb-hot-deep: #9B0E60;
+  --brb-hot-wash: #FCE4F1;
+  --brb-hot-text: #9B0E60;
+  --brb-mark: #BE1476;
+  --brb-link: #9B0E60;
+  --brb-page-link: #9B0E60;
+  --brb-select: #F6E3A8;
+  --brb-select-ink: #3B1A2C;
+  --brb-select-mark: #BE1476;
+  --brb-bad: #A44D68;
+  --brb-good: #1A6B50;
+  --brb-warn: #8A5E22;
+  --brb-edge: color-mix(in srgb, #3B1A2C 20%, #C5BDC2);
+  --brb-edge-soft: color-mix(in srgb, #3B1A2C 10%, #FFFFFF);
+  --brb-bar-edge: color-mix(in srgb, #C5BDC2 80%, #FFFFFF);
+  --brb-hover: color-mix(in srgb, #E0218A 10%, transparent);
+  --brb-scrim: rgba(59, 26, 44, 0.36);
+  --brb-scroll: #C4A0B0;
+  --brb-scroll-track: #F8E4EE;
+  --brb-stamp-ink: #7A2458;
+  --brb-stamp-bg: #FFFFFF;
+  --brb-spine-a: #A8A2A8;
+  --brb-spine-b: #F7F4F6;
+  --brb-spine-c: #C9C4C8;
+  --brb-spine-d: #E8D5A3;
+  --brb-hilite: rgba(255, 255, 255, 0.95);
+  --brb-under: rgba(59, 26, 44, 0.06);
+  --brb-ring: color-mix(in srgb, #C5BDC2 72%, #FFFFFF);
+  --brb-contact: rgba(59, 26, 44, 0.08);
+  --brb-drop: rgba(224, 33, 138, 0.16);
+  --brb-drop2: rgba(59, 26, 44, 0.10);
+  --brb-gl-a: rgba(255, 255, 255, 0.85);
+  --brb-dot: rgba(224, 33, 138, 0.06);
+  --brb-glint: rgba(255, 255, 255, 0.32);
+  --brb-desk-a: rgba(255, 255, 255, 0.55);
+  --brb-desk-b: rgba(224, 33, 138, 0.08);
+  --brb-str-a: rgba(255, 255, 255, 0.18);
+  --brb-str-b: rgba(224, 33, 138, 0.035);
+  --brb-data-mix: 40%;
+  --brb-data-ink: #3B1A2C;
+  --brb-code: #F6E6EE;
+  --brb-code-ink: #7A5366;
+  --brb-tab-ink: #7A5366;
+  --brb-sparkle: #E8D5A3;
+  --brb-ink: #3B1A2C;
+  --brb-ink-mute: #7A5366;
+  --brb-toast: #FFF5F9;
+  --brb-toast-ink: #3B1A2C;
+  --brb-toast-wash: #FCE4F1;
+  --brb-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D9B45A' fill-opacity='0.95' d='M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z'/%3E%3C/svg%3E");
+  --brb-house-io: #1A6B50;
+  --brb-house-cu: #8A5A10;
+  --brb-house-ab: #962F25;
+  --brb-house-dx: #1E6E74;
+  --brb-house-tps: #5A5A5E;
+}
+/* NIGHT: a dark magenta showroom; the cards stay white */
+:root[data-dsc-tint="night"] {
+  --brb-app: #1C0A14;
+  --brb-table: #1C0A14;
+  --brb-surface: #2A101C;
+  --brb-panel: #2A101C;
+  --brb-panel-ink: #FDEEF5;
+  --brb-panel-head: #E4B8CB;
+  --brb-panel-hi: #3A1828;
+  --brb-panel-mid: #240E18;
+  --brb-well: #1C0A14;
+  --brb-chrome: #3A1828;
+  --brb-chrome-ink: #FDEEF5;
+  --brb-card: #FFFFFF;
+  --brb-card-ink: #3B1A2C;
+  --brb-paper: #FFF8FB;
+  --brb-paper-deep: #F8E4EE;
+  --brb-cab-head: #FCEBF4;
+  --brb-cab-head-ink: #7A5366;
+  --brb-cab-label: #7A5366;
+  --brb-slip: #FFFFFF;
+  --brb-slip-ink: #3B1A2C;
+  --brb-pop: #FFFFFF;
+  --brb-pop-ink: #3B1A2C;
+  --brb-sub: #FFF5F9;
+  --brb-sub-ink: #3B1A2C;
+  --brb-field: #F6E6EE;
+  --brb-field-ink: #3B1A2C;
+  --brb-field-edge: color-mix(in srgb, #3B1A2C 18%, transparent);
+  --brb-btn: #FFFFFF;
+  --brb-btn-ink: #3B1A2C;
+  --brb-btn-edge: color-mix(in srgb, #C5BDC2 80%, #3B1A2C 8%);
+  --brb-btn-hover: #FCE4F1;
+  --brb-btn-active: #F8D2E6;
+  --brb-primary: #BE1476;
+  --brb-primary-ink: #FFF8FB;
+  --brb-primary-hover: #9B0E60;
+  --brb-primary-edge: #F7F4F6;
+  --brb-chip: #BE1476;
+  --brb-chip-ink: #FFF8FB;
+  --brb-chip-edge: #F7F4F6;
+  --brb-cap: #FFFFFF;
+  --brb-cap-ink: #3B1A2C;
+  --brb-cap-edge: color-mix(in srgb, #C5BDC2 80%, #3B1A2C 10%);
+  --brb-cap-hover: #FCE4F1;
+  --brb-cap-close: #7A2458;
+  --brb-cap-close-ink: #FFF8FB;
+  --brb-mute: #7A5366;
+  --brb-faint: #7C5769;
+  --brb-on-app: #FDEEF5;
+  --brb-on-app-mute: #E4C4D2;
+  --brb-on-app-faint: #C49AAC;
+  --brb-hot: #F14BA3;
+  --brb-hot-hi: #F7A0C6;
+  --brb-hot-lo: #BE1476;
+  --brb-hot-deep: #9B0E60;
+  --brb-hot-wash: #FCE4F1;
+  --brb-hot-text: #F7A0C6;
+  --brb-mark: #BE1476;
+  --brb-link: #9B0E60;
+  --brb-page-link: #9B0E60;
+  --brb-select: #F6E3A8;
+  --brb-select-ink: #3B1A2C;
+  --brb-select-mark: #BE1476;
+  --brb-bad: #A44D68;
+  --brb-good: #1A6B50;
+  --brb-warn: #8A5E22;
+  --brb-edge: rgba(255, 248, 251, 0.22);
+  --brb-edge-soft: rgba(255, 248, 251, 0.10);
+  --brb-bar-edge: rgba(241, 75, 163, 0.38);
+  --brb-hover: color-mix(in srgb, #F14BA3 20%, transparent);
+  --brb-scrim: rgba(28, 10, 20, 0.64);
+  --brb-scroll: #8A5A70;
+  --brb-scroll-track: #1C0A14;
+  --brb-stamp-ink: #7A2458;
+  --brb-stamp-bg: #FFFFFF;
+  --brb-spine-a: #A8A2A8;
+  --brb-spine-b: #F7F4F6;
+  --brb-spine-c: #C9C4C8;
+  --brb-spine-d: #E8D5A3;
+  --brb-hilite: rgba(255, 255, 255, 0.55);
+  --brb-under: rgba(0, 0, 0, 0.30);
+  --brb-ring: rgba(247, 244, 246, 0.50);
+  --brb-contact: rgba(0, 0, 0, 0.40);
+  --brb-drop: rgba(241, 75, 163, 0.20);
+  --brb-drop2: rgba(0, 0, 0, 0.45);
+  --brb-gl-a: rgba(255, 255, 255, 0.10);
+  --brb-dot: rgba(241, 75, 163, 0.10);
+  --brb-glint: rgba(255, 255, 255, 0.22);
+  --brb-desk-a: rgba(241, 75, 163, 0.22);
+  --brb-desk-b: rgba(241, 75, 163, 0.10);
+  --brb-str-a: rgba(255, 255, 255, 0.025);
+  --brb-str-b: rgba(241, 75, 163, 0.07);
+  --brb-data-mix: 40%;
+  --brb-data-ink: #3B1A2C;
+  --brb-code: #F6E6EE;
+  --brb-code-ink: #7A5366;
+  --brb-tab-ink: #E4C4D2;
+  --brb-sparkle: #E8D5A3;
+  --brb-ink: #3B1A2C;
+  --brb-ink-mute: #7A5366;
+  --brb-toast: #FFF5F9;
+  --brb-toast-ink: #3B1A2C;
+  --brb-toast-wash: #FCE4F1;
+  --brb-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A0C6' fill-opacity='0.85' d='M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z'/%3E%3C/svg%3E");
+  --brb-house-io: #1A6B50;
+  --brb-house-cu: #8A5A10;
+  --brb-house-ab: #962F25;
+  --brb-house-dx: #1E6E74;
+  --brb-house-tps: #5A5A5E;
+}
+/* HOT: saturated hot pink is the fill; pearl ink on pink */
+:root[data-dsc-tint="hot"] {
+  --brb-app: #B0126C;
+  --brb-table: #C2177A;
+  --brb-surface: #B0126C;
+  --brb-panel: #9B0E60;
+  --brb-panel-ink: #FFF8FB;
+  --brb-panel-head: #FFE8F2;
+  --brb-panel-hi: #C8187E;
+  --brb-panel-mid: #A51268;
+  --brb-well: #8A0C56;
+  --brb-chrome: #B0126C;
+  --brb-chrome-ink: #FFF8FB;
+  --brb-card: #B8146F;
+  --brb-card-ink: #FFF8FB;
+  --brb-paper: #B0126C;
+  --brb-paper-deep: #9B0E60;
+  --brb-cab-head: #8A0C56;
+  --brb-cab-head-ink: #FFE8F2;
+  --brb-cab-label: #FFE8F2;
+  --brb-slip: #B8146F;
+  --brb-slip-ink: #FFF8FB;
+  --brb-pop: #9B0E60;
+  --brb-pop-ink: #FFF8FB;
+  --brb-sub: #A51268;
+  --brb-sub-ink: #FFF8FB;
+  --brb-field: #8A0C56;
+  --brb-field-ink: #FFF8FB;
+  --brb-field-edge: color-mix(in srgb, #F7F4F6 45%, transparent);
+  --brb-btn: #9B0E60;
+  --brb-btn-ink: #FFF8FB;
+  --brb-btn-edge: color-mix(in srgb, #F7F4F6 50%, transparent);
+  --brb-btn-hover: #C8187E;
+  --brb-btn-active: #8A0C56;
+  --brb-primary: #FFFFFF;
+  --brb-primary-ink: #9B0E60;
+  --brb-primary-hover: #FFE8F2;
+  --brb-primary-edge: #E8D5A3;
+  --brb-chip: #8A0C56;
+  --brb-chip-ink: #FFF8FB;
+  --brb-chip-edge: #F7F4F6;
+  --brb-cap: #FFE8F2;
+  --brb-cap-ink: #9B0E60;
+  --brb-cap-edge: color-mix(in srgb, #F7F4F6 70%, #FFFFFF);
+  --brb-cap-hover: #FFFFFF;
+  --brb-cap-close: #4A0832;
+  --brb-cap-close-ink: #FFF8FB;
+  --brb-mute: #FFF0F6;
+  --brb-faint: #FFE8F2;
+  --brb-on-app: #FFF8FB;
+  --brb-on-app-mute: #FFF0F6;
+  --brb-on-app-faint: #FFE8F2;
+  --brb-hot: #E0218A;
+  --brb-hot-hi: #F14BA3;
+  --brb-hot-lo: #BE1476;
+  --brb-hot-deep: #9B0E60;
+  --brb-hot-wash: #FCE4F1;
+  --brb-hot-text: #FFE8F2;
+  --brb-mark: #E8D5A3;
+  --brb-link: #FFEFC2;
+  --brb-page-link: #9B0E60;
+  --brb-select: #FFE8F2;
+  --brb-select-ink: #3B1A2C;
+  --brb-select-mark: #FFF3D0;
+  --brb-bad: #FFD0DC;
+  --brb-good: #C0F8E4;
+  --brb-warn: #F6E3A8;
+  --brb-edge: color-mix(in srgb, #F7F4F6 50%, transparent);
+  --brb-edge-soft: color-mix(in srgb, #F7F4F6 22%, transparent);
+  --brb-bar-edge: color-mix(in srgb, #F7F4F6 55%, #F14BA3);
+  --brb-hover: color-mix(in srgb, #FFFFFF 14%, transparent);
+  --brb-scrim: rgba(74, 8, 50, 0.55);
+  --brb-scroll: #E8A0C8;
+  --brb-scroll-track: #8A0C56;
+  --brb-stamp-ink: #FFE8F2;
+  --brb-stamp-bg: #8A0C56;
+  --brb-spine-a: #E8D5A3;
+  --brb-spine-b: #F7F4F6;
+  --brb-spine-c: #E8D5A3;
+  --brb-spine-d: #C9A86A;
+  --brb-hilite: rgba(255, 255, 255, 0.50);
+  --brb-under: rgba(74, 8, 50, 0.18);
+  --brb-ring: color-mix(in srgb, #F7F4F6 50%, transparent);
+  --brb-contact: rgba(74, 8, 50, 0.20);
+  --brb-drop: rgba(74, 8, 50, 0.38);
+  --brb-drop2: rgba(74, 8, 50, 0.22);
+  --brb-gl-a: rgba(255, 255, 255, 0.28);
+  --brb-dot: rgba(74, 8, 50, 0.16);
+  --brb-glint: rgba(255, 255, 255, 0.30);
+  --brb-desk-a: rgba(255, 255, 255, 0.28);
+  --brb-desk-b: rgba(74, 8, 50, 0.28);
+  --brb-str-a: rgba(255, 255, 255, 0.16);
+  --brb-str-b: rgba(74, 8, 50, 0.16);
+  --brb-data-mix: 28%;
+  --brb-data-ink: #FFF8FB;
+  --brb-code: #8A0C56;
+  --brb-code-ink: #FFE8F2;
+  --brb-tab-ink: #FFE8F2;
+  --brb-sparkle: #FFFFFF;
+  --brb-ink: #3B1A2C;
+  --brb-ink-mute: #7A5366;
+  --brb-toast: #FFF5F9;
+  --brb-toast-ink: #3B1A2C;
+  --brb-toast-wash: #FCE4F1;
+  --brb-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFFFFF' fill-opacity='0.9' d='M12 0C12.8 7 17 11.2 24 12 17 12.8 12.8 17 12 24 11.2 17 7 12.8 0 12 7 11.2 11.2 7 12 0Z'/%3E%3C/svg%3E");
+  --brb-house-io: #A8F0D8;
+  --brb-house-cu: #F6E3A8;
+  --brb-house-ab: #FFDCD4;
+  --brb-house-dx: #B0ECF0;
+  --brb-house-tps: #F0F0F4;
+}
+
+/* ---------- shape, faces, the gloss (shared by all colorways; the colors come from the palette) ---------- */
+:root {
+  --brb-font-ui: "Avenir Next", "Gill Sans", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --brb-font-script: "BrbScript", "Segoe Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --brb-font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  --brb-font-page: "Palatino Linotype", Palatino, Georgia, serif;
+  /* molded plastic: inner highlight, a thin chrome ring, a tight contact line, then a pink-tinted drop */
+  --brb-gloss:
+    inset 0 1px 0 var(--brb-hilite),
+    inset 0 -1px 0 var(--brb-under),
+    0 0 0 1px var(--brb-ring),
+    0 2px 0 var(--brb-contact),
+    0 10px 24px var(--brb-drop),
+    0 3px 8px var(--brb-drop2);
+  --brb-gloss-sm:
+    inset 0 1px 0 var(--brb-hilite),
+    inset 0 -1px 0 var(--brb-under),
+    0 0 0 1px var(--brb-ring),
+    0 1px 0 var(--brb-contact),
+    0 5px 12px var(--brb-drop);
+  --brb-gloss-win:
+    inset 0 1px 0 var(--brb-hilite),
+    inset 0 -1px 0 var(--brb-under),
+    0 0 0 1px var(--brb-ring),
+    0 3px 0 var(--brb-contact),
+    0 18px 40px var(--brb-drop),
+    0 6px 14px var(--brb-drop2);
+  --brb-gloss-in: inset 0 2px 3px color-mix(in srgb, #3B1A2C 22%, transparent);
+  --brb-spine: linear-gradient(90deg, var(--brb-spine-a) 0%, var(--brb-spine-b) 38%, var(--brb-spine-c) 58%, var(--brb-spine-d) 100%);
+  --brb-tab: linear-gradient(180deg, #F7F4F6 0%, #E8D5A3 36%, #C9A86A 52%, #E8D5A3 100%);
+  /* the showroom floor: a soft lamp at the top and wide diagonal packaging stripes */
+  --brb-desk-image:
+    var(--brb-star) 5% 14% / 20px 20px no-repeat,
+    var(--brb-star) 93% 9% / 27px 27px no-repeat,
+    var(--brb-star) 89% 79% / 16px 16px no-repeat,
+    var(--brb-star) 7% 84% / 24px 24px no-repeat,
+    var(--brb-star) 96% 56% / 11px 11px no-repeat,
+    radial-gradient(ellipse 80% 46% at 50% -4%, var(--brb-desk-a), transparent 62%),
+    radial-gradient(ellipse 50% 30% at 80% 80%, var(--brb-desk-b), transparent 70%),
+    repeating-linear-gradient(-28deg, var(--brb-str-a) 0 22px, var(--brb-str-b) 22px 24px, transparent 24px 68px);
+  --brb-shine: linear-gradient(118deg, transparent 0 38%, rgba(255, 255, 255, 0.50) 46%, rgba(255, 255, 255, 0.10) 52%, transparent 60% 100%);
+}
+
+/* ---------- the canonical DEX tokens (all 87), built from the palette ---------- */
+:root {
+  --dex-cap-h: 40px;
+  --dex-cap-bg: var(--brb-chrome);
+  --dex-cap-ink: var(--brb-chrome-ink);
+  --dex-cap-rule: var(--brb-bar-edge);
+  --dex-cap-gem: linear-gradient(135deg, #F7F4F6, var(--brb-hot));
+  --dex-cap-close: var(--brb-cap-close);
+  --dex-cap-close-ink: var(--brb-cap-close-ink);
+  --dex-cap-shadow: var(--brb-gloss-sm);
+  --dex-cap-mark-hover: color-mix(in srgb, var(--brb-hot) 14%, transparent);
+  --dex-cap-btn-hover: var(--brb-cap-hover);
+  --dex-cap-gem-glow: 0 0 0 2px #F7F4F6;
+  --dex-menu-rule: var(--brb-edge);
+  --dex-menu-shadow: var(--brb-gloss);
+  --dex-menu-sep: var(--brb-edge-soft);
+  --dex-hint-ink: var(--brb-on-app-mute);
+  --dex-hint-rule: var(--brb-edge-soft);
+  --dex-panel: var(--brb-panel);
+  --dex-panel-hi: var(--brb-panel-hi);
+  --dex-panel-mid: var(--brb-panel-mid);
+  --dex-well: var(--brb-well);
+  --dex-strip: var(--brb-chrome);
+  --dex-strip-ink: var(--brb-chrome-ink);
+  --dex-strip-rule: var(--brb-bar-edge);
+  --dex-strip-soft: color-mix(in srgb, var(--brb-chrome-ink) 70%, transparent);
+  --dex-strip-soft-hi: color-mix(in srgb, var(--brb-chrome-ink) 85%, transparent);
+  --dex-ghost: color-mix(in srgb, var(--brb-on-app) 6%, transparent);
+  --dex-ghost-rule: var(--brb-edge);
+  --dex-ghost-edge: color-mix(in srgb, var(--brb-on-app) 30%, transparent);
+  --dex-paper: var(--brb-surface);
+  --dex-paper-deep: var(--brb-panel);
+  --dex-paper-deep-a90: color-mix(in srgb, var(--brb-panel) 90%, transparent);
+  --dex-grid: transparent;
+  --dex-grid-major: transparent;
+  --dex-ink: var(--brb-on-app);
+  --dex-mute: var(--brb-on-app-mute);
+  --dex-mute-hi: color-mix(in srgb, var(--brb-on-app-mute) 85%, var(--brb-on-app));
+  --dex-mute-lo: var(--brb-on-app-faint);
+  --dex-accent: var(--brb-hot);
+  --dex-accent-hi: var(--brb-hot-hi);
+  --dex-accent-lo: var(--brb-hot-lo);
+  --dex-accent-a07: color-mix(in srgb, var(--brb-hot) 7%, transparent);
+  --dex-accent-a16: color-mix(in srgb, var(--brb-hot) 16%, transparent);
+  --dex-accent-a28: color-mix(in srgb, var(--brb-hot) 28%, transparent);
+  --dex-accent-a45: color-mix(in srgb, var(--brb-hot) 45%, transparent);
+  --dex-accent-a55: color-mix(in srgb, var(--brb-hot) 55%, transparent);
+  --dex-warm: var(--brb-good);
+  --dex-bad: var(--brb-bad);
+  --dex-danger-soft: color-mix(in srgb, var(--brb-bad) 28%, transparent);
+  --dex-stage-bg: var(--brb-card);
+  --dex-cap-bg-a22: color-mix(in srgb, var(--brb-chrome) 22%, transparent);
+  --dex-cap-bg-a82: color-mix(in srgb, var(--brb-chrome) 82%, transparent);
+  --dex-radius: 16px;
+  --dex-strip-h: 40px;
+  --dex-font: var(--brb-font-ui);
+  --dex-font-chip: var(--brb-font-ui);
+  --dex-font-mono: var(--brb-font-mono);
+  --dex-win-shadow: var(--brb-gloss-win);
+  --dex-win-shadow-back: var(--brb-gloss);
+  --dex-win-shadow-front: var(--brb-gloss-win);
+  --dex-drop-shadow: var(--brb-gloss-sm);
+  --dex-pop-shadow: var(--brb-gloss);
+  --dex-sheet-shadow: var(--brb-gloss-win);
+  --dex-chip-shadow: var(--brb-gloss-sm);
+  --dex-backdrop: var(--brb-scrim);
+  --dex-backdrop-lo: color-mix(in srgb, var(--brb-scrim) 70%, transparent);
+  --dex-chip-ink: var(--brb-chip-ink);
+  --dex-scroll-size: 10px;
+  --dex-scroll-track: var(--brb-scroll-track);
+  --dex-scroll-rule: var(--brb-edge-soft);
+  --dex-scroll-thumb: var(--brb-scroll);
+  --dex-scroll-thumb-edge: var(--brb-scroll-track);
+  --dex-scroll-thumb-hover: var(--brb-hot-hi);
+  /* chip (rom code tag in title bars): the deep pink glossy badge */
+  --dex-chip-bg: var(--brb-chip);
+  --dex-chip-fg: var(--dex-chip-ink);
+  --dex-chip-radius: 12px;
+  --dex-chip-bevel: var(--brb-gloss-sm);
+  /* shared controls: glossy plastic keys */
+  --dex-btn-bg: var(--brb-btn);
+  --dex-btn-ink: var(--brb-btn-ink);
+  --dex-btn-rule: var(--brb-btn-edge);
+  --dex-btn-hover: var(--brb-btn-hover);
+  --dex-btn-radius: 12px;
+  --dex-btn-bevel: var(--brb-gloss-sm);
+  /* fields: background stays per-rom (it depends on the surface under it) */
+  --dex-field-ink: var(--brb-field-ink);
+  --dex-field-rule: var(--brb-field-edge);
+  --dex-field-radius: 12px;
+  --dex-field-focus: var(--brb-hot-lo);
+  color-scheme: light;
+}
+
+/* ---------- the core names dex-base derives (set here so a skin never leans on a fallback) ---------- */
+:root {
+  --dex-bg: var(--brb-app);
+  --dex-surface: var(--brb-surface);
+  --dex-surface-2: var(--brb-card);
+  --dex-surface-sunk: var(--brb-well);
+  --dex-chrome: var(--brb-chrome);
+  --dex-chrome-ink: var(--brb-chrome-ink);
+  --dex-ink-soft: var(--brb-on-app-mute);
+  --dex-ink-faint: var(--brb-on-app-faint);
+  --dex-border: var(--brb-edge);
+  --dex-border-soft: var(--brb-edge-soft);
+  --dex-border-w: 1.5px;
+  --dex-accent-2: var(--brb-gold);
+  --dex-accent-ink: var(--brb-primary-ink);
+  --dex-focus: var(--brb-hot-lo);
+  --dex-good: var(--brb-good);
+  --dex-warn: var(--brb-warn);
+  --dex-info: var(--brb-hot-text);
+  /* a plastic tin, not a rainbow: rose, champagne, teal-green, teal, berry, tan, slate, bubblegum (none is detective red) */
+  --dex-tag-1: #A44D68;
+  --dex-tag-2: #B58A1E;
+  --dex-tag-3: #2A8563;
+  --dex-tag-4: #1E6E74;
+  --dex-tag-5: #7A2458;
+  --dex-tag-6: #9A6B45;
+  --dex-tag-7: #55677A;
+  --dex-tag-8: #C06A8C;
+  --dex-font-display: var(--brb-font-ui);
+  --dex-font-hand: var(--brb-font-ui);
+  --dex-radius-sm: 12px;
+  --dex-bg-image: none;
+  --dex-surface-image: none;
+  --dex-shadow-tint: #3B1A2C;
+  --dex-house-io: var(--brb-house-io);
+  --dex-house-cu: var(--brb-house-cu);
+  --dex-house-ab: var(--brb-house-ab);
+  --dex-house-dx: var(--brb-house-dx);
+  --dex-house-tps: var(--brb-house-tps);
+}
+
+/* ---------- the roles (dex-base section 2b: one answer per job) ---------- */
+:root {
+  /* surfaces: app > panel > card > slip, plus fields, pop-ups and selection */
+  --dex-role-app: var(--brb-app);
+  --dex-role-app-image: none;
+  --dex-role-app-ink: var(--brb-on-app);
+  --dex-role-panel: var(--brb-panel);
+  --dex-role-panel-ink: var(--brb-panel-ink);
+  --dex-role-panel-head: var(--brb-panel-head);
+  --dex-role-card: var(--brb-card);
+  --dex-role-card-image: none;
+  --dex-role-card-ink: var(--brb-card-ink);
+  --dex-role-card-head: var(--brb-card-ink);
+  --dex-role-card-edge: var(--brb-bar-edge);
+  --dex-role-card-radius: 16px;
+  --dex-role-card-shadow: var(--brb-gloss);
+  --dex-role-ink: var(--brb-on-app);
+  --dex-role-mute: var(--brb-on-app-mute);
+  --dex-role-faint: var(--brb-on-app-faint);
+  --dex-role-link: var(--brb-link);
+  --dex-role-field: var(--brb-field);
+  --dex-role-field-ink: var(--brb-field-ink);
+  --dex-role-field-edge: var(--brb-field-edge);
+  --dex-role-field-focus: var(--brb-hot-lo);
+  --dex-role-field-bevel: inset 0 1px 2px color-mix(in srgb, #3B1A2C 10%, transparent);
+  --dex-role-field-radius: 12px;
+  --dex-role-pop: var(--brb-pop);
+  --dex-role-pop-ink: var(--brb-pop-ink);
+  --dex-role-pop-edge: var(--brb-bar-edge);
+  --dex-role-pop-radius: 6px 14px 14px 14px;
+  --dex-role-pop-shadow: var(--brb-gloss);
+  --dex-role-scrim: var(--brb-scrim);
+  --dex-role-hover: var(--brb-hover);
+  --dex-role-select: var(--brb-select);
+  --dex-role-select-ink: var(--brb-select-ink);
+  --dex-role-select-mark: var(--brb-select-mark);
+  --dex-role-code: var(--brb-code);
+  --dex-role-code-ink: var(--brb-code-ink);
+  /* lines and shape */
+  --dex-role-edge: var(--brb-edge);
+  --dex-role-edge-soft: var(--brb-edge-soft);
+  --dex-role-edge-w: 1.5px;
+  --dex-role-radius: 16px;
+  --dex-role-radius-sm: 12px;
+  --dex-role-shadow: var(--brb-gloss);
+  --dex-role-glow: transparent;
+  /* type */
+  --dex-role-font: var(--brb-font-ui);
+  --dex-role-font-body: var(--brb-font-ui);
+  --dex-role-font-label: var(--brb-font-ui);
+  --dex-role-font-mono: var(--brb-font-mono);
+  --dex-role-label-case: none;
+  --dex-role-label-track: 0.04em;
+  --dex-role-control-size: 11px;
+  /* title bar: a floating glossy plate on a chrome spine, with a gold hang-tab */
+  --dex-role-bar: var(--brb-chrome);
+  --dex-role-bar-ink: var(--brb-chrome-ink);
+  --dex-role-bar-edge: var(--brb-bar-edge);
+  --dex-role-bar-edge-w: 1.5px;
+  --dex-role-bar-radius: 14px;
+  --dex-role-bar-shadow: var(--brb-gloss-sm);
+  --dex-role-bar-margin: 6px 8px 4px;
+  --dex-role-bar-h: 40px;
+  --dex-role-bar-font: var(--brb-font-ui);
+  --dex-role-bar-weight: 700;
+  --dex-role-bar-size: 15px;
+  --dex-role-bar-track: 0.01em;
+  --dex-role-bar-case: none;
+  --dex-role-bar-spine: var(--brb-spine);
+  --dex-role-bar-spine-w: 7px;
+  --dex-role-bar-spine-edge: var(--brb-hot);
+  --dex-role-bar-tape: var(--brb-tab);
+  --dex-role-bar-tape-show: block;
+  --dex-role-bar-tape-edge: color-mix(in srgb, #8A5E22 55%, transparent);
+  --dex-role-bar-tape-clip: none;
+  --dex-role-bar-tape-rot: 2deg;
+  --dex-role-bar-stamp-show: none;
+  --dex-role-bar-stamp-ink: var(--brb-stamp-ink);
+  --dex-role-chip: var(--brb-chip);
+  --dex-role-chip-ink: var(--brb-chip-ink);
+  --dex-role-chip-edge: var(--brb-chip-edge);
+  --dex-role-chip-radius: 12px;
+  --dex-role-chip-bevel: var(--brb-gloss-sm);
+  --dex-role-code-tag-ink: var(--brb-chrome-ink);
+  --dex-role-code-tag-edge: var(--brb-edge-soft);
+  /* window buttons: round pearl keys; close is berry (wine in Hot), never red */
+  --dex-role-cap-btn: var(--brb-cap);
+  --dex-role-cap-btn-ink: var(--brb-cap-ink);
+  --dex-role-cap-btn-edge: var(--brb-cap-edge);
+  --dex-role-cap-btn-hover: var(--brb-cap-hover);
+  --dex-role-cap-btn-close: var(--brb-cap-close);
+  --dex-role-cap-btn-close-ink: var(--brb-cap-close-ink);
+  --dex-role-cap-btn-radius: 999px;
+  --dex-role-cap-btn-bevel: var(--brb-gloss-sm);
+  --dex-role-cap-btn-size: 20px;
+  /* buttons and tabs */
+  --dex-role-btn: var(--brb-btn);
+  --dex-role-btn-ink: var(--brb-btn-ink);
+  --dex-role-btn-edge: var(--brb-btn-edge);
+  --dex-role-btn-hover: var(--brb-btn-hover);
+  --dex-role-btn-hover-ink: var(--brb-btn-ink);
+  --dex-role-btn-active: var(--brb-btn-active);
+  --dex-role-btn-bevel: var(--brb-gloss-sm);
+  --dex-role-btn-bevel-in: var(--brb-gloss-in);
+  --dex-role-btn-radius: 12px;
+  --dex-role-btn-font: var(--brb-font-ui);
+  --dex-role-btn-weight: 700;
+  --dex-role-btn-case: none;
+  --dex-role-btn-track: 0;
+  --dex-role-btn-primary: var(--brb-primary);
+  --dex-role-btn-primary-ink: var(--brb-primary-ink);
+  --dex-role-btn-primary-hover: var(--brb-primary-hover);
+  --dex-role-btn-primary-edge: var(--brb-primary-edge);
+  --dex-role-tab: transparent;
+  --dex-role-tab-ink: var(--brb-tab-ink);
+  --dex-role-tab-on: var(--brb-card);
+  --dex-role-tab-on-ink: var(--brb-card-ink);
+  --dex-role-tab-edge: var(--brb-bar-edge);
+  --dex-role-tab-radius: 12px 12px 0 0;
+  /* cabinet: the drawer is the box lining; slips are molded cards on it */
+  --dex-role-cab: var(--brb-paper-deep);
+  --dex-role-cab-image: none;
+  --dex-role-cab-ink: var(--brb-card-ink);
+  --dex-role-cab-edge: var(--brb-edge-soft);
+  --dex-role-cab-radius: 16px;
+  --dex-role-cab-shadow: var(--brb-gloss-sm);
+  --dex-role-cab-head: var(--brb-cab-head);
+  --dex-role-cab-head-ink: var(--brb-cab-head-ink);
+  --dex-role-cab-head-font: var(--brb-font-ui);
+  --dex-role-cab-tab: var(--brb-paper-deep);
+  --dex-role-cab-tab-ink: var(--brb-cab-head-ink);
+  --dex-role-cab-tab-on: var(--brb-card);
+  --dex-role-cab-tab-on-ink: var(--brb-card-ink);
+  --dex-role-cab-label: var(--brb-cab-label);
+  --dex-role-slip: var(--brb-slip);
+  --dex-role-slip-ink: var(--brb-slip-ink);
+  --dex-role-slip-edge: var(--brb-bar-edge);
+  --dex-role-slip-radius: 12px;
+  --dex-role-slip-shadow: var(--brb-gloss-sm);
+  --dex-role-slip-strip-w: 4px;
+  --dex-role-slip-key-mix: 18%;
+  --dex-role-pin-radius: 12px;
+  --dex-role-pin-mix: 16%;
+  --dex-role-pin-strip-w: 2px;
+  --dex-role-sub: var(--brb-sub);
+  --dex-role-sub-ink: var(--brb-sub-ink);
+  --dex-role-stamp-bg: var(--brb-stamp-bg);
+  --dex-role-stamp-border: 1.5px solid;
+  --dex-role-stamp-radius: 8px;
+  --dex-role-stamp-rot: 0deg;
+  --dex-role-stamp-font: var(--brb-font-ui);
+  --dex-role-stamp-shadow: var(--brb-gloss-sm);
+  /* the page (ROSEDOC MED): a writing sheet stays a writing sheet, in every colorway */
+  --dex-role-page: #FFFBFC;
+  --dex-role-page-ink: #3B1A2C;
+  --dex-role-page-mute: #7A5366;
+  --dex-role-page-rule: #EFD5E0;
+  --dex-role-page-code: #F6E6EE;
+  --dex-role-page-link: #9B0E60;
+  --dex-role-page-font: var(--brb-font-page);
+  --dex-role-page-font-mono: var(--brb-font-mono);
+  /* menus and the desk (the Surface) */
+  --dex-role-menu: var(--brb-pop);
+  --dex-role-menu-image: none;
+  --dex-role-menu-ink: var(--brb-pop-ink);
+  --dex-role-menu-edge: var(--brb-bar-edge);
+  --dex-role-menu-radius: 16px;
+  --dex-role-menu-shadow: var(--brb-gloss);
+  --dex-role-data-mix: var(--brb-data-mix);
+  --dex-role-data-ink: var(--brb-data-ink);
+  --dex-role-desk: var(--brb-table);
+  --dex-role-desk-image: var(--brb-desk-image);
+  --dex-role-desk-grid: transparent;
+  --dex-role-desk-grid-major: transparent;
+  /* scrollbars (solid colors: scrollbar-color takes no gradient) */
+  --dex-role-scroll: var(--brb-scroll);
+  --dex-role-scroll-track: var(--brb-scroll-track);
+}
+
+/* ---------- maker accents never recolor the set (html[data-maker] outranks :root) ---------- */
+:root,
+html[data-maker],
+html[data-maker][data-scheme="dark"],
+html[data-maker][data-scheme="light"] {
+  --dex-hover: var(--brb-hover);
+  --dex-accent: var(--brb-hot);
+  --dex-accent-hi: var(--brb-hot-hi);
+  --dex-accent-lo: var(--brb-hot-lo);
+  --dex-accent-a07: color-mix(in srgb, var(--brb-hot) 7%, transparent);
+  --dex-accent-a16: color-mix(in srgb, var(--brb-hot) 16%, transparent);
+  --dex-accent-a28: color-mix(in srgb, var(--brb-hot) 28%, transparent);
+  --dex-accent-a45: color-mix(in srgb, var(--brb-hot) 45%, transparent);
+  --dex-accent-a55: color-mix(in srgb, var(--brb-hot) 55%, transparent);
+  --dex-accent-wash: var(--brb-hot-wash);
+  --dex-cap-rule: var(--brb-bar-edge);
+  --dex-strip-rule: var(--brb-bar-edge);
+  --dex-scroll-rule: var(--brb-edge-soft);
+  --dex-scroll-thumb: var(--brb-scroll);
+}

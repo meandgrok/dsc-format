@@ -1,0 +1,4 @@
+/* POCKET_WWW / cc.fnd - retired (skinroles2 20261119).
+ * FIND now paints its header (dex-shell), search bar, advanced panel, source switches, results and preview
+ * from the shared --dex-role-* answers (its app.css maps every --fn-* token to them), so POCKET_WWW says all
+ * it needs in its role answers (roms/_all.css). */

@@ -1,0 +1,79 @@
+/* PUFF-E.dsc / roms/cc.dbx.css - DATBOX: the saved/undo toast becomes a speech bubble, pencils wiggle.
+ * Roles already carry the colors and puff; this file only adds what a role can't (a tail, a pop, a wiggle).
+ * Night: the card, cabinet and dialogs stay cream, so their ink is put back to plum inside them. */
+
+/* ---- the toast: a speech bubble with a little tail, popping in ---- */
+:root[data-dsc-skin] .cab-sec-note {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 6px 8px 6px 14px;
+  background: var(--dex-role-sub);
+  color: var(--dex-role-sub-ink);
+  border: 2px solid #FFFDF8;
+  border-radius: 20px 20px 20px 8px;
+  box-shadow: var(--pfe-puff-sm);
+  font: 700 12px var(--dex-role-font-label);
+  transform-origin: 18px 100%;
+  animation: pfe-pop 320ms cubic-bezier(.3, 1.5, .5, 1) both;
+}
+:root[data-dsc-skin] .cab-sec-note::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -9px;
+  width: 14px;
+  height: 10px;
+  background: var(--dex-role-sub);
+  border-right: 2px solid #FFFDF8;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  filter: drop-shadow(0 2px 0 color-mix(in srgb, #3A2A32 10%, transparent));
+}
+:root[data-dsc-skin] .cab-sec-note.is-err {
+  background: var(--pfe-gum-wash);
+  color: var(--pfe-ink);
+  border: 2px solid color-mix(in srgb, var(--pfe-bad) 55%, #FFFDF8);
+}
+:root[data-dsc-skin] .cab-sec-note.is-err::after { background: var(--pfe-gum-wash); border-right-color: color-mix(in srgb, var(--pfe-bad) 55%, #FFFDF8); }
+:root[data-dsc-skin] .cab-sec-undo {
+  background: var(--pfe-sheet);
+  color: var(--pfe-ink);
+  border: 1.5px solid color-mix(in srgb, var(--pfe-ink) 14%, #FFFDF8);
+  border-radius: 999px;
+  box-shadow: var(--pfe-puff-sm);
+}
+:root[data-dsc-skin] .cab-sec-undo:hover,
+:root[data-dsc-skin] .cab-sec-undo:focus-visible { background: var(--pfe-mint-wash); color: var(--pfe-ink); }
+
+/* ---- the pencil: one little wiggle when you reach for it ---- */
+:root[data-dsc-skin] .cab-fold-head .cab-sec-btn:hover .ico,
+:root[data-dsc-skin] .cab-fold-head .cab-sec-btn:focus-visible .ico {
+  animation: pfe-wiggle 480ms ease-in-out 1;
+  transform-origin: 20% 80%;
+}
+
+/* ---- the lemon selection sticker: its counts and marks read plum on lemon in every row and tint ---- */
+:root[data-dsc-skin] .col .it.on { --dbx-mute: var(--pfe-mute); }
+
+/* ---- night: cream surfaces keep plum ink ----
+ * role-ink/mute follow the dark app (cream), so inside the cream card, active column, pop-ups and dialogs the rom's own
+ * ink tokens are put back to plum. (DATBOX rules read var(--dbx-ink) where they are used, so a re-declare here reaches them.) */
+:root[data-dsc-skin][data-dsc-tint="night"] :is(#card, .col.act, #menu, #ctx, dialog, #binsheet) {
+  --dbx-panel: var(--pfe-sheet);
+  --dex-paper: var(--pfe-paper);
+  --dex-paper-deep: var(--pfe-paper-deep);
+  --dbx-ink: var(--pfe-ink);
+  --dbx-mute: var(--pfe-mute);
+  --dbx-edge: color-mix(in srgb, var(--pfe-ink) 22%, #FFFDF8);
+  --dbx-edge-soft: color-mix(in srgb, var(--pfe-ink) 10%, #FFFDF8);
+  --dbx-hover: color-mix(in srgb, var(--pfe-gum) 12%, transparent);
+  --dbx-act-ink: var(--pfe-mute);
+  color: var(--pfe-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-dsc-skin] .cab-sec-note { animation: none; }
+  :root[data-dsc-skin] .cab-fold-head .cab-sec-btn:hover .ico,
+  :root[data-dsc-skin] .cab-fold-head .cab-sec-btn:focus-visible .ico { animation: none; }
+}

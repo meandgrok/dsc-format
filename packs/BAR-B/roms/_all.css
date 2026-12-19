@@ -1,0 +1,76 @@
+/* BAR-B.dsc / roms/_all.css - the part tokens can't say: the hang-tab, the gloss streaks, motion, a script face, the maker lock.
+ * Everything here is scoped under :root[data-dsc-skin] so it only wears while BAR-B is painted.
+ * Motion is small and short (one shine glide on hover, a toast that settles, one pencil pulse); all of it stops under reduced motion. */
+
+:root { --dex-makers: off; }
+
+/* the script face: local only (no download); falls back through --brb-font-script */
+@font-face {
+  font-family: "BrbScript";
+  src: local("Segoe Script"), local("Snell Roundhand"), local("Apple Chancery"), local("Brush Script MT");
+  font-display: swap;
+}
+
+@keyframes brb-drop {
+  0%   { opacity: 0; transform: translateY(-10px) rotate(-1.2deg); }
+  62%  { opacity: 1; transform: translateY(1px) rotate(0.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes brb-pulse {
+  0%, 100% { transform: scale(1); }
+  45%      { transform: scale(1.08); }
+}
+
+:root[data-dsc-skin] { accent-color: var(--brb-hot-lo); }
+:root[data-dsc-skin] ::selection { background: var(--brb-hot-wash); color: #3B1A2C; }
+
+/* the hang-tab: a short champagne-metal tab with a punched hole, standing a little above the title bar */
+:root[data-dsc-skin] .dex-shell-tape {
+  width: 40px;
+  height: 15px;
+  top: -8px;
+  border-radius: 4px 4px 2px 2px;
+  opacity: 1;
+  box-shadow: 0 0 0 0.5px var(--dex-role-bar-tape-edge), inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 3px color-mix(in srgb, #3B1A2C 22%, transparent);
+}
+:root[data-dsc-skin] .dex-shell-tape::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--dex-role-bar);
+  box-shadow: inset 0 1px 1.5px rgba(138, 94, 34, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* gloss: a reflected wash across the top of the molded pieces (a background-image over each role color) */
+:root[data-dsc-skin] .dex-shell {
+  background-image: linear-gradient(180deg, var(--brb-gl-a) 0%, transparent 46%);
+}
+:root[data-dsc-skin] :is(.dex-shell-chip, .dex-btn.is-primary, .dex-btn, .srf-chip) {
+  background-image: var(--brb-shine);
+  background-repeat: no-repeat;
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  transition: background-position 600ms ease-out;
+}
+:root[data-dsc-skin] :is(.dex-shell-chip, .dex-btn.is-primary, .dex-btn, .srf-chip):hover { background-position: -30% 0; }
+
+/* every molded key gives a little when pressed (the bevel flips to the pressed-in one) */
+:root[data-dsc-skin] button:not(:disabled):active { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-dsc-skin] *,
+  :root[data-dsc-skin] *::before,
+  :root[data-dsc-skin] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root[data-dsc-skin] button:not(:disabled):active { transform: none; }
+  :root[data-dsc-skin] :is(.dex-shell-chip, .dex-btn.is-primary, .dex-btn, .srf-chip):hover { background-position: 130% 0; }
+}

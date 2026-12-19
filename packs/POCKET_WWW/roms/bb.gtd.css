@@ -1,0 +1,4 @@
+/* POCKET_WWW / bb.gtd - retired (skinroles2 20261119).
+ * GTD now paints its header (dex-shell), toolbar, lanes, rails, cards, fields, dialogs and buttons from the
+ * shared --dex-role-* answers (its app.css maps every --gt-* token to them; a bin's own color still rides on
+ * --dex-accent), so POCKET_WWW says all it needs in its role answers (roms/_all.css). */

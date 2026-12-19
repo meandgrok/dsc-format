@@ -1,0 +1,7 @@
+/* ARCHIVIST / mira.bab
+ * Flourish only: a double rule under the nameplate, like a kraft docket.
+ * Surfaces and cloth come from BAB's :root[data-dsc-skin] map.
+ */
+:root[data-dsc-skin="edde.arc"] .pn-book-plate {
+  border-bottom: 3px double var(--dex-role-edge);
+}

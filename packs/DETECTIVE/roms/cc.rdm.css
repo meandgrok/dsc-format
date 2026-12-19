@@ -1,0 +1,32 @@
+/* DETECTIVE / cc.rdm - flourish only (skinroles2 20261119).
+ * ROSEDOC MED now paints its header (dex-shell), shelf, marks bar, plain view, menus, modals and
+ * status line from the shared --dex-role-* answers (its app.css maps every --med-* token to them);
+ * the page you write on follows the --dex-role-page* roles (DETECTIVE answers them in roms/_all.css).
+ * What stays here is the one real flourish: the paperclip on a decorated sheet.
+ * */
+.sheet { position: relative; }
+.desk:not(.is-plain) .sheet::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 26px;
+  width: 11px;
+  height: 34px;
+  pointer-events: none;
+  border: 1.6px solid #6f7884;
+  border-radius: 6px;
+  border-bottom-color: #8b939d;
+  box-shadow: 1px 1px 1px #00000022;
+}
+.desk:not(.is-plain) .sheet::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 29px;
+  width: 5px;
+  height: 24px;
+  pointer-events: none;
+  border: 1.4px solid #6f7884;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+}

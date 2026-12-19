@@ -1,0 +1,15 @@
+{
+  "code": "kronos.det",
+  "name": "DETECTIVE",
+  "version": 7,
+  "scheme": "light",
+  "builtin": false,
+  "set": "ABUJO detective log book",
+  "preview": [
+    "#9d8462",
+    "#f3ead5",
+    "#a1352a",
+    "#e6d09c",
+    "#1c2433"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "code": "kronos.nbk",
+  "name": "NOTEBOOK",
+  "version": 3,
+  "scheme": "light",
+  "builtin": false,
+  "set": "ABUJO bullet-journal notebook",
+  "preview": [
+    "#ece6dc",
+    "#fcfaf5",
+    "#b5544b",
+    "#f6e7b8",
+    "#26221e"
+  ]
+}

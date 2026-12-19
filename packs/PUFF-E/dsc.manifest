@@ -1,0 +1,19 @@
+{
+  "code": "cc.pfe",
+  "name": "PUFF-E",
+  "version": 1,
+  "scheme": "light",
+  "builtin": false,
+  "set": "Sticker-book bubblegum and mint",
+  "tints": [
+    "day",
+    "night"
+  ],
+  "preview": [
+    "#C5E8DA",
+    "#FBF6EC",
+    "#E85A90",
+    "#2FAE8C",
+    "#3A2A32"
+  ]
+}

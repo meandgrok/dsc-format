@@ -1,0 +1,21 @@
+{
+  "code": "elle.phx",
+  "name": "PHOSPHOR_TERMINAL",
+  "version": 2,
+  "scheme": "dark",
+  "builtin": false,
+  "set": "Glass Compost terminal phosphor",
+  "tints": [
+    "green",
+    "red",
+    "amber",
+    "blue"
+  ],
+  "preview": [
+    "#020802",
+    "#061206",
+    "#33ff33",
+    "#ff4a55",
+    "#e8b86a"
+  ]
+}

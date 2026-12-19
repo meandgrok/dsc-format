@@ -1,0 +1,45 @@
+/* PUFF-E.dsc / roms/_all.css - the part tokens can't say: motion, a hand face, the maker lock.
+ * Everything here is scoped under :root[data-dsc-skin] so it only wears while PUFF-E is painted.
+ * Motion is small and short: a toast pops, a pencil wiggles once. All of it stops under reduced motion. */
+
+:root { --dex-makers: off; }
+
+/* the margin-note face: local only (no download); falls back through --pfe-font-hand */
+@font-face {
+  font-family: "PfeHand";
+  src: local("Segoe Print"), local("Ink Free"), local("Bradley Hand"), local("Comic Sans MS");
+  font-display: swap;
+}
+
+@keyframes pfe-pop {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.92); }
+  60%  { opacity: 1; transform: translateY(-1px) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pfe-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-14deg); }
+  60%      { transform: rotate(10deg); }
+  80%      { transform: rotate(-4deg); }
+}
+
+:root[data-dsc-skin] { accent-color: var(--pfe-gum-lo); }
+:root[data-dsc-skin] ::selection { background: var(--pfe-gum-wash); color: #3A2A32; }
+
+/* hand-lettered notes: anything a rom already marks as a hand/note face picks up the slanted face */
+:root[data-dsc-skin] :is(.hand, .note, .scrawl) { font-family: var(--pfe-font-hand); }
+
+/* press-down feedback for every puffy key (the bevel flips to the pressed-in one) */
+:root[data-dsc-skin] button:not(:disabled):active { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-dsc-skin] *,
+  :root[data-dsc-skin] *::before,
+  :root[data-dsc-skin] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  :root[data-dsc-skin] button:not(:disabled):active { transform: none; }
+}

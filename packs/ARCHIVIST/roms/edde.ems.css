@@ -1,0 +1,38 @@
+/* ARCHIVIST / edde.ems - EMS TECH BENCH under its own set (skinroles2 20261119).
+ * ARCHIVIST is EMS's desk, so EMS gets its baize desk, oak bars and oak buttons back (the shared
+ * app is an oak desk, panels and buttons are paper here) and its brass and oxblood exactly; everything else comes from the role answers in _all.css. */
+:root[data-dsc-skin] {
+  --wood: var(--arc-wood);
+  --wood-hi: var(--arc-wood-hi);
+  --wood-btn: var(--arc-wood-btn);
+  --wood-edge: var(--arc-wood-edge);
+  --wood-ink: var(--arc-wood-ink);
+  --wood-mute: var(--arc-wood-mute);
+  --side: var(--arc-wood-hi);
+  --brass: var(--arc-brass);
+  --brass-hi: var(--arc-brass-hi);
+  --brass-glow: color-mix(in srgb, var(--arc-brass) 35%, transparent);
+  --ox: var(--arc-ox);
+  --accent: var(--arc-ox);
+  --on-accent: var(--arc-paper-hi);
+  --on-current-hi: var(--arc-brass-hi);
+  --paper-hi: var(--arc-paper-hi);
+  --paper-lo: var(--arc-paper-lo);
+  --page-hi: var(--arc-page);
+  --page-lo: var(--arc-paper-lo);
+  --btn-paper: var(--arc-paper-hi);
+  --line: var(--arc-line);
+  --edge: var(--arc-edge);
+  --edge-deep: var(--arc-edge-deep);
+  --spine: var(--arc-spine);
+  --desk: var(--arc-felt);
+  --desk-image: var(--arc-felt-image);
+  --mute: #6a5848;
+  --wood-btn-ink: var(--arc-wood-ink);
+  --wood-btn-edge: var(--arc-wood-edge);
+  --desk-top: var(--arc-felt-top);
+  --desk-deep: var(--arc-felt-deep);
+  --desk-grain: var(--arc-felt-grain);
+  --desk-light: var(--arc-felt-light);
+  --paper-shine: var(--arc-shine);
+}

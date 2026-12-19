@@ -1,0 +1,50 @@
+/* BAR-B.dsc / roms/cc.srf.css - Surface. The desk, strip, dock and menu come from the roles; this keeps the few pink-colored
+ * bits readable (a glossy deep-pink chip, a pearl one on Hot, text-strength pink for the clock) and dresses the Surface's
+ * own dialogs. */
+:root[data-dsc-skin] .srf-chip {
+  background-color: var(--brb-chip);
+  color: var(--brb-chip-ink);
+  border: 1.5px solid var(--brb-chip-edge);
+  border-radius: 12px;
+  box-shadow: var(--brb-gloss-sm);
+}
+:root[data-dsc-skin][data-dsc-tint="hot"] .srf-chip { background-color: #FFFFFF; color: #9B0E60; border-color: #E8D5A3; }
+:root[data-dsc-skin] .srf-dock-clock { color: var(--brb-hot-text); }
+:root[data-dsc-skin] .srf-zoom-reset { opacity: 1; color: var(--dex-role-mute); }
+/* the code tag inside the front window's pill: a deeper pink behind pearl text */
+:root[data-dsc-skin] { --srf-p-pinned: 1; --srf-p-rest: 0.94; --srf-p-on-code-bg: color-mix(in srgb, var(--brb-hot-deep) 14%, transparent); }
+:root[data-dsc-skin][data-dsc-tint="hot"] { --srf-p-on-code-bg: color-mix(in srgb, var(--brb-hot-deep) 14%, transparent); }
+
+/* ---- the Surface's own dialogs (Skins, Settings, path ask): glossy lids ---- */
+:root[data-dsc-skin] .srf-ask {
+  border: 1.5px solid var(--brb-bar-edge);
+  border-radius: 6px 16px 16px 16px;
+  padding: 16px 18px;
+  min-width: 460px;
+  box-shadow: var(--brb-gloss-win);
+}
+:root[data-dsc-skin] .srf-ask::backdrop { background: var(--brb-scrim); }
+:root[data-dsc-skin] .srf-ask .srf-ghost,
+:root[data-dsc-skin] .srf-ask .srf-keep {
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-weight: 700;
+  box-shadow: var(--brb-gloss-sm);
+}
+:root[data-dsc-skin] .srf-ask .srf-skin { border-radius: 14px; }
+:root[data-dsc-skin] .srf-ask .srf-skin.is-on { border-color: var(--brb-hot-lo); background: color-mix(in srgb, var(--brb-hot) 9%, transparent); }
+
+/* the primary keys of the dialogs (Use / In use / Done): the primary-button colors, so pearl-on-pink (white-on-berry on Hot) stays readable */
+:root[data-dsc-skin] .srf-keep {
+  background-color: var(--brb-primary);
+  color: var(--brb-primary-ink);
+  border-color: var(--brb-primary-edge);
+}
+/* the dialog title takes the text-strength pink in every colorway */
+:root[data-dsc-skin] .srf-ask { --srf-plum: var(--brb-hot-text); }
+
+/* Night: the start menu stays a white pop-up, so its small labels go back to berry-gray (role-mute is pearl at night) */
+:root[data-dsc-skin][data-dsc-tint="night"] { --srf-m-mute: var(--brb-ink-mute); }
+
+/* the dock's search stays a light field in Day and Night, so its glyph and placeholder stay berry-gray there */
+:root[data-dsc-skin]:not([data-dsc-tint="hot"]) .srf-dock-search { --srf-ds-mute: #7A5366; }

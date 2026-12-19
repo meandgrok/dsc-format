@@ -1,0 +1,15 @@
+{
+  "code": "edde.arc",
+  "name": "ARCHIVIST",
+  "version": 2,
+  "scheme": "light",
+  "builtin": false,
+  "set": "EMS archivist desk",
+  "preview": [
+    "#1a3a28",
+    "#14100c",
+    "#e8dcc4",
+    "#b8954a",
+    "#8a2818"
+  ]
+}

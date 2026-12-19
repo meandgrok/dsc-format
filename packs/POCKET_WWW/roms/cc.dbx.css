@@ -1,0 +1,106 @@
+/* POCKET_WWW / cc.dbx - www × cabinet houses (WWW_HOUSES 20261213).
+ * Everything else in DATBOX still paints from the shared --dex-role-* answers (roms/_all.css, skinroles
+ * 20261119). This file only dresses the cabinet's house pieces as compact Win 3.1 slips in each house's
+ * real cabinet colors (term-io/ab/cu/dx/tps.css), plus the titlebar history buttons.
+ * Square corners, 1px bevels, no rounded accordions.
+ * DBX_RAIL 20261213: IO's rule is term-io's green stamp (#3d6b48 on the #2a3a32 booth), not amber. */
+.h-io { --wh-booth: #2a3a32; --wh-paper: #f7f1dc; --wh-rule: #3d6b48; --wh-edge: #c4b898; --wh-ink: #243028; --wh-key: #3d6b48; --wh-badge: #f7f1dc; }
+.h-ab { --wh-booth: #16090b; --wh-paper: #e6d2a8; --wh-rule: #c4202a; --wh-edge: #c4a878; --wh-ink: #1a0c0c; --wh-key: #8a3038; --wh-badge: #e6d2a8; }
+.h-cu { --wh-booth: #24180c; --wh-paper: #f7f0dc; --wh-rule: #c9892d; --wh-edge: #c4b090; --wh-ink: #2a2010; --wh-key: #8a5a18; --wh-badge: #ffc14a; }
+.h-dx { --wh-booth: #0000aa; --wh-paper: #000088; --wh-rule: #55ffff; --wh-edge: #55ffff; --wh-ink: #ffffff; --wh-key: #ffff55; --wh-badge: #ffff55; }
+.h-tps { --wh-booth: #1c1e18; --wh-paper: #eef0e4; --wh-rule: #c42820; --wh-edge: #8a8c78; --wh-ink: #1c1e18; --wh-key: #6a6c60; --wh-badge: #eef0e4; }
+
+/* house code badge: both letters, booth color, square bevel */
+.cab-mark[class*="h-"] {
+  width: auto; min-width: 2.3em; padding: 2px 3px; margin: 0 6px 0 0;
+  font: 700 9px/1 var(--dex-font-mono, monospace); letter-spacing: .06em; text-align: center;
+  color: var(--wh-badge); background: var(--wh-booth); border: 1px solid var(--wh-rule); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff33, inset -1px -1px 0 #00000066;
+}
+.rv-f .cab-mark[class*="h-"], .rv-thr .cab-mark[class*="h-"] { padding: 2px 3px; }
+
+/* read rows (Cabinet meta): one paper slip per field */
+.rv-f.h-io, .rv-f.h-ab, .rv-f.h-cu, .rv-f.h-dx {
+  margin: 2px 0; padding: 3px 6px 3px 4px;
+  background: var(--wh-paper); color: var(--wh-ink);
+  border: 1px solid var(--wh-edge); border-left: 4px solid var(--wh-rule); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff66, 1px 1px 0 #00000033;
+}
+.rv-f.h-io .rv-k, .rv-f.h-ab .rv-k, .rv-f.h-cu .rv-k, .rv-f.h-dx .rv-k { color: var(--wh-key); }
+.rv-f.h-io .rv-v, .rv-f.h-ab .rv-v, .rv-f.h-cu .rv-v, .rv-f.h-dx .rv-v { color: var(--wh-ink); }
+.rv-f.h-dx { box-shadow: inset 1px 1px 0 #5555ff, 1px 1px 0 #00000055; }
+
+/* edit rows */
+.cab-srow.h-io, .cab-srow.h-ab, .cab-srow.h-cu, .cab-srow.h-dx {
+  background: var(--wh-paper); color: var(--wh-ink);
+  border: 1px solid var(--wh-edge); border-left: 4px solid var(--wh-rule); border-radius: 0;
+  margin: 2px 0; padding: 2px 4px 2px 2px;
+}
+
+/* notes: small catalog slips in each house */
+.rv-note.h-io, .rv-note.h-ab, .rv-note.h-cu, .rv-note.h-dx, .rv-note.h-tps {
+  background: var(--wh-paper); color: var(--wh-ink);
+  border: 1px solid var(--wh-edge); border-top: 4px solid var(--wh-rule); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff66, 1px 1px 0 #00000033;
+}
+.rv-note.h-tps { border-top-width: 1px; border-left: 3px solid var(--wh-rule); }
+.rv-note.h-io .rv-nk, .rv-note.h-ab .rv-nk, .rv-note.h-cu .rv-nk, .rv-note.h-dx .rv-nk, .rv-note.h-tps .rv-nk { color: var(--wh-key); }
+.rv-note.h-io .rv-nt, .rv-note.h-ab .rv-nt, .rv-note.h-cu .rv-nt, .rv-note.h-dx .rv-nt, .rv-note.h-tps .rv-nt,
+.rv-note.h-io .rv-nb, .rv-note.h-ab .rv-nb, .rv-note.h-cu .rv-nb, .rv-note.h-dx .rv-nb, .rv-note.h-tps .rv-nb { color: var(--wh-ink); }
+
+/* TPS sheet (DBX_RAIL 20261213), after term-tps.css: one dashed #e4e6da catalog block; eras as lined worldline
+   slips with a red 3px rule (.era-slip, n1-n3 tilts); stamps as small rows: red condensed label, 12px when,
+   9px mono unix (.tps-stamp / .tps-when / .tps-unix). */
+.cab-read .rv-stamps { padding: .45rem .5rem .4rem; background: #e4e6da; border: 1px dashed #8a8c78; color: #1c1e18; gap: .65rem; }
+.rv-stamps .era-head { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; color: #c42820; letter-spacing: .14em; }
+.era-slip { margin: 0; padding: .35rem .55rem .4rem;
+  background: repeating-linear-gradient(180deg, #eef0e4 0 17px, #f4d6d4 17px 18px);
+  border: 1px solid #8a8c78; border-left: 3px solid #c42820; border-radius: 0; color: #1c1e18;
+  box-shadow: 1px 1px 0 #00000033; transform: rotate(-0.6deg); }
+.era-slip-n2 { transform: rotate(0.5deg); }
+.era-slip-n3 { transform: rotate(-0.2deg); }
+.era-slip-title { font: 700 .95rem/1.15 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #c42820; }
+.era-code { color: #5a5c50; }
+.era-slip-body { font-size: .78rem; color: #1c1e18; }
+.era-slip-meta, .era-sit { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #6a6c60; }
+.cab-read .rv-stamp.tps-stamp, .cab-read .rv-stamp.tps-stamp:nth-child(even) { padding: 0; color: #1c1e18; background: transparent; border: 0; box-shadow: none; transform: none; }
+.tps-stamp .tps-label { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #c42820; }
+.tps-stamp .tps-when { color: #1c1e18; font-size: 12px; font-weight: 500; }
+.tps-stamp .tps-unix { font-size: 9px; letter-spacing: .06em; color: #5a5c50; }
+
+/* threads ride in the tag tray as CU loom chips (DBX_RAIL 20261213) */
+.cab-read .cab-chip.is-thr.h-cu { background: var(--wh-paper); color: var(--wh-ink); border: 1px solid var(--wh-edge); border-left: 3px solid var(--wh-rule); border-radius: 0; }
+.cab-read .cab-chip.is-thr .cab-chip-rel { color: #7a4d0c; }
+
+/* red links: a page title with no card yet (DBX_REDLINK 20261213) */
+.xl.xl-red, .xl-row.is-red .xl { color: #c42820; border-color: #c42820; border-style: dotted; }
+.cab-lhit.is-red { color: #c42820; }
+
+/* house swap (pick a cabinet while adding): square beveled code buttons */
+.cab-swap-btn[class*="h-"] {
+  min-width: 2.4em; padding: 2px 4px; font: 700 10px/1.2 var(--dex-font-mono, monospace); letter-spacing: .04em;
+  color: var(--wh-ink); background: var(--wh-paper); border: 1px solid var(--wh-edge); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff66, inset -1px -1px 0 #00000044;
+}
+.cab-swap-btn[class*="h-"].on { color: var(--wh-badge); background: var(--wh-booth); border-color: var(--wh-rule); box-shadow: inset 1px 1px 0 #00000066, inset -1px -1px 0 #ffffff22; }
+
+/* titlebar history buttons wear the same Win 3.1 button as deck / decks / bins */
+.navhist { gap: 4px; }
+
+/* read view folds: the gutter grows to hold the two-letter code */
+.cab-read .rv-f.h-io, .cab-read .rv-f.h-ab, .cab-read .rv-f.h-cu, .cab-read .rv-f.h-dx,
+.cab-read .xl-row.is-scan, .cab-read .rv-pin { grid-template-columns: 2.6em 7.5em minmax(0, 1fr); column-gap: 8px; }
+.cab-read .rv-f.h-io, .cab-read .rv-f.h-ab, .cab-read .rv-f.h-cu, .cab-read .rv-f.h-dx {
+  margin: 2px 0; padding: 3px 6px 3px 4px;
+  background: var(--wh-paper); color: var(--wh-ink);
+  border: 1px solid var(--wh-edge); border-left: 4px solid var(--wh-rule); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff66, 1px 1px 0 #00000033;
+}
+.cab-read .rv-f.h-dx { box-shadow: inset 1px 1px 0 #5555ff, 1px 1px 0 #00000055; }
+.cab-read .rv-f .cab-mark[class*="h-"], .cab-read .rv-pin .cab-mark[class*="h-"], .cab-read .xl-row .cab-mark[class*="h-"] {
+  width: auto; height: auto; min-width: 2.3em; padding: 2px 3px; margin: 0;
+  color: var(--wh-badge); justify-self: start; align-self: center;
+}
+
+/* CU gold as small text on white is about 3:1: ledger house column and thread arrows read in CU's dark ink */
+.h-cu .led-tbl td.h, .led-tbl .h-cu td.h, .led-tbl td.h.h-cu, .led-thr i { color: #7a4d0c; }

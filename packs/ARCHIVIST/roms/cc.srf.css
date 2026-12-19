@@ -1,0 +1,75 @@
+/* ARCHIVIST / cc.srf - the Surface desk under ARCHIVIST (skinroles2 20261119).
+ * The EMS green baize desk with a faint weave grid, dark oak strip and dock with brass type,
+ * a brass chip, oxblood accents. Tokens only: a desk style the user picks
+ * still sets its own --srf-* on top of these. */
+:root {
+  --srf-paper: var(--arc-felt);
+  --srf-paper-deep: var(--arc-felt-deep);
+  --srf-grid: color-mix(in srgb, var(--arc-shadow) 14%, transparent);
+  --srf-grid-major: var(--dex-grid-major);
+  --srf-ink: var(--arc-wood-ink);
+  --srf-mute: var(--arc-wood-mute);
+  --srf-strip: var(--arc-wood);
+  --srf-strip-ink: var(--arc-brass-hi);
+  --srf-strip-rule: var(--arc-wood-edge);
+  --srf-radius: 2px;
+  --srf-font: var(--dex-font);
+  --srf-font-chip: var(--dex-font-chip);
+  --srf-cap-bg: var(--arc-wood-hi);
+  --srf-cap-ink: var(--arc-brass-hi);
+  --srf-cap-rule: var(--arc-wood-edge);
+  --srf-plum: var(--arc-brass-hi);
+  --srf-plum-hi: var(--arc-slip);
+  --srf-gold: var(--arc-brass);
+  --srf-gold-hi: var(--arc-brass-hi);
+  --srf-gold-lo: var(--arc-brass-lo);
+  --srf-win-shadow: 0 10px 28px color-mix(in srgb, var(--arc-shadow) 45%, transparent), 0 2px 6px color-mix(in srgb, var(--arc-shadow) 30%, transparent);
+}
+/* strip and dock: dark oak instead of the panel-to-strip blend (the panel is paper here) */
+.srf-strip { background: var(--arc-wood-image), var(--arc-wood); }
+.srf-dock { background: var(--arc-wood-image), var(--arc-wood); }
+/* on the baize and oak the oxblood is too dark to read: the Surface's accent is brass */
+:root,
+html[data-maker] {
+  --dex-accent: var(--arc-brass-hi);
+  --dex-accent-hi: var(--arc-slip);
+  --dex-accent-lo: var(--arc-brass);
+  --dex-hover: color-mix(in srgb, var(--arc-brass) 22%, transparent);
+}
+/* srfmenu 20261120: the start menu as a card-catalogue drawer (the drawer, cards, slips and stamp
+ * colors come from the role answers in _all.css; these are the catalogue flourishes) */
+/* the find slip: an index slip with its red margin rule */
+.bm-search {
+  background:
+    linear-gradient(90deg, transparent 0 34px, color-mix(in srgb, var(--arc-rule-red) 70%, transparent) 34px 35px, transparent 35px),
+    var(--arc-field);
+  font-family: var(--dex-font-chip);
+}
+.bm-search input { font-family: var(--dex-font-chip); letter-spacing: 0.04em; }
+/* rom cards: catalogue cards with the rod hole punched at the foot */
+.bm-tile::before {
+  content: ""; position: absolute; left: 50%; bottom: 7px; width: 9px; height: 9px; margin-left: -4.5px;
+  border-radius: 50%; background: var(--arc-oak);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--arc-shadow) 55%, transparent);
+}
+.bm-tile .bm-name { font-family: var(--dex-role-font-body); font-weight: 700; }
+/* ALL ROMS: a long index slip standing in the drawer */
+.bm-all {
+  padding: 8px 6px 0 10px; margin-bottom: 12px; border: 1px solid var(--arc-line);
+  background: var(--arc-paper-image), var(--arc-slip);
+  box-shadow: 1px 2px 4px color-mix(in srgb, var(--arc-shadow-warm) 22%, transparent);
+}
+/* the window in front: an oxblood librarian stamp on its card-stock tab */
+.srf-pill.is-focus {
+  transform: rotate(-1.5deg);
+  box-shadow:
+    inset 0 0 0 2px var(--arc-ox),
+    inset 0 0 0 3px color-mix(in srgb, var(--arc-paper-hi) 55%, transparent),
+    0 2px 5px color-mix(in srgb, var(--arc-shadow) 45%, transparent);
+  font-family: var(--dex-font-chip);
+  letter-spacing: 0.06em;
+}
+.srf-pill.is-focus .srf-pill-name { text-transform: uppercase; }
+/* a minimized window's chip is an empty dashed slot on the dark oak dock: brass type */
+.srf-pill.is-min { color: var(--arc-wood-ink); border-color: var(--arc-brass-lo); }
+.srf-pill.is-min .srf-pill-code { color: var(--arc-brass-hi); background: transparent; }

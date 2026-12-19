@@ -1,0 +1,5 @@
+/* POCKET_WWW / cc.rom - retired (skinroles2 20261119).
+ * ROM CAT now paints its header (dex-shell), catalog rail, producer tiles, ROM pages, status pills, editor,
+ * fields and buttons from the shared --dex-role-* answers (app.css maps every --rc-* token to them; case
+ * shells and julie plastic keep their own colors), so POCKET_WWW says all it needs in its role answers
+ * (roms/_all.css). */

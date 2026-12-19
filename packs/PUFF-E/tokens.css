@@ -1,0 +1,469 @@
+/* PUFF-E.dsc / tokens.css - cc.pfe, the sticker-book skin (puffe 20261126).
+ * Bubblegum and mint on cream paper, plum ink. Chunky die-cut stickers with a white outline and a puffy,
+ * gum-tinted edge. Same canonical token list as DEX_DARK (all 87), then an answer for every --dex-role-*.
+ * Two colorways ("Album"): day (default) and night. Night swaps ONLY the --pfe-* palette below: the desk,
+ * title bars and side columns go grape; cards, slips, pop-ups and the page stay cream, like stickers under a lamp.
+ * dsc-load.js reads --dex-tints and puts the picked one on <html data-dsc-tint="...">.
+ * Nothing is fetched from anywhere: faces come from the system (see --pfe-font-*). Literal colors live here only.
+ * Accent tokens also sit under html[data-maker] so maker accents don't recolor the set (and roms/_all.css
+ * sets --dex-makers: off). Red is only the detective house color; remove-hover stays an ink wash. */
+
+:root {
+  --dex-tints: day night;
+  --dex-tint-label: "Album";
+}
+
+/* ---------- the palette ---------- */
+:root,
+:root[data-dsc-tint="day"] {
+  --pfe-app: #FBF6EC;           /* window floor: warm cream */
+  --pfe-table: #C5E8DA;         /* the Surface desk: mint blotter */
+  --pfe-surface: #FBF6EC;       /* main panel / page */
+  --pfe-panel: #F1E6D4;         /* side columns, one step down */
+  --pfe-panel-ink: #3A2A32;
+  --pfe-panel-head: #6E5460;
+  --pfe-chrome: #FFFDF7;        /* title bars, strips, menus */
+  --pfe-chrome-ink: #3A2A32;
+  --pfe-sheet: #FFFDF7;         /* sticker stock: cards, slips, pop-ups */
+  --pfe-field: #F4EBDC;
+  --pfe-panel-hi: #FFFDF7;      /* raised panel (chips, avatar tiles) */
+  --pfe-panel-mid: #F1E6D4;
+  --pfe-well: #F4EBDC;          /* sunk well */
+  --pfe-paper: #FBF6EC;         /* sticker paper: cream in both colorways (cabinet, cards) */
+  --pfe-paper-deep: #F1E6D4;
+  --pfe-diecut: #FFFDF8;        /* the white sticker edge */
+  --pfe-ink: #3A2A32;           /* warm plum: ink on cream, always */
+  --pfe-mute: #6E5460;
+  --pfe-faint: #745A66;
+  --pfe-on-app: #3A2A32;        /* ink on the app floor / columns (flips at night) */
+  --pfe-on-app-mute: #6E5460;
+  --pfe-on-app-faint: #745A66;
+  --pfe-gum: #E85A90;
+  --pfe-gum-hi: #F08AAA;
+  --pfe-gum-lo: #C44578;
+  --pfe-gum-deep: #A93566;
+  --pfe-gum-wash: #FDE0EB;
+  --pfe-gum-text: #A93566;      /* gum as small text: AA on cream and panel */
+  --pfe-mark: #C6417A;          /* marks and small gum text: AA on cream */
+  --pfe-mint: #2FAE8C;
+  --pfe-mint-hi: #4BC4A4;
+  --pfe-mint-ink: #16755B;
+  --pfe-mint-wash: #D8F3EA;
+  --pfe-lemon: #F6E59A;
+  --pfe-grape: #6B3A55;
+  --pfe-bad: #B85A6A;
+  --pfe-warn: #C9963A;
+  --pfe-shadow: #3A2A32;
+  --pfe-edge: color-mix(in srgb, #3A2A32 22%, #FFFDF8);
+  --pfe-edge-soft: color-mix(in srgb, #3A2A32 10%, #FFFDF8);
+  --pfe-bar-edge: color-mix(in srgb, #3A2A32 14%, #FFFDF8);
+  --pfe-hover: color-mix(in srgb, #E85A90 12%, transparent);
+  --pfe-scrim: rgba(58, 42, 50, 0.35);
+  --pfe-dot: rgba(47, 174, 140, 0.28);
+  --pfe-grid: rgba(47, 174, 140, 0.18);
+  --pfe-grid-major: rgba(47, 174, 140, 0.28);
+  --pfe-scroll: #C4A3AE;
+  --pfe-scroll-track: #F1E6D4;
+  --pfe-stamp-ink: #6B3A55;
+  --pfe-house-io: #2F8A68;
+  --pfe-house-cu: #8A5A10;
+  --pfe-house-ab: #962F25;      /* the only true red: detective */
+  --pfe-house-dx: #1E6E74;
+  --pfe-house-tps: #5A5A5E;     /* TPS stays neutral gray */
+}
+:root[data-dsc-tint="night"] {
+  --pfe-app: #2A1824;
+  --pfe-table: #2A1824;
+  --pfe-surface: #3A2430;
+  --pfe-panel: #3A2430;
+  --pfe-panel-ink: #F7EFE4;
+  --pfe-panel-hi: #4A2F3E;
+  --pfe-panel-mid: #331F2B;
+  --pfe-well: #2A1824;
+  --pfe-panel-head: #D4B8C2;
+  --pfe-chrome: #3A2430;
+  --pfe-chrome-ink: #F7EFE4;
+  --pfe-on-app: #F7EFE4;
+  --pfe-on-app-mute: #D0B4BF;
+  --pfe-on-app-faint: #B39AA6;
+  --pfe-gum: #F08AAA;
+  --pfe-gum-hi: #F6A9C0;
+  --pfe-mint: #4BC4A4;
+  --pfe-mint-hi: #6FD8BA;
+  --pfe-edge: rgba(255, 253, 248, 0.22);
+  --pfe-edge-soft: rgba(255, 253, 248, 0.10);
+  --pfe-bar-edge: rgba(240, 138, 170, 0.28);
+  --pfe-hover: color-mix(in srgb, #F08AAA 20%, transparent);
+  --pfe-scrim: rgba(42, 24, 36, 0.62);
+  --pfe-dot: rgba(240, 138, 170, 0.14);
+  --pfe-grid: rgba(240, 138, 170, 0.10);
+  --pfe-grid-major: rgba(75, 196, 164, 0.14);
+  --pfe-scroll: #8A6F7A;
+  --pfe-scroll-track: #2A1824;
+  --pfe-stamp-ink: #E9B8D0;
+  --pfe-gum-text: #F08AAA;
+}
+
+/* ---------- shape, faces, the puff (shared by both colorways) ---------- */
+:root {
+  --pfe-font-ui: "Trebuchet MS", "Segoe UI", "Avenir Next", system-ui, sans-serif;
+  --pfe-font-hand: "PfeHand", "Segoe Print", "Ink Free", "Comic Sans MS", cursive;
+  --pfe-font-mono: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  --pfe-font-page: Georgia, "Palatino Linotype", Palatino, serif;
+  /* die-cut puff: inner highlight, white lip, tight contact shadow, soft gum-tinted drop */
+  --pfe-puff:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 0 #FFFDF8,
+    0 2px 0 color-mix(in srgb, #3A2A32 10%, transparent),
+    0 8px 18px color-mix(in srgb, #E85A90 16%, transparent);
+  --pfe-puff-sm:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 0 #FFFDF8,
+    0 2px 0 color-mix(in srgb, #3A2A32 10%, transparent),
+    0 5px 12px color-mix(in srgb, #E85A90 14%, transparent);
+  --pfe-puff-win:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 #FFFDF8,
+    0 4px 0 color-mix(in srgb, #3A2A32 8%, transparent),
+    0 16px 36px color-mix(in srgb, #E85A90 20%, transparent),
+    0 4px 10px color-mix(in srgb, #3A2A32 12%, transparent);
+  --pfe-puff-in: inset 0 2px 3px color-mix(in srgb, #3A2A32 16%, transparent);
+  --pfe-washi: repeating-linear-gradient(-42deg, #8ED9C4 0 5px, #E7F8F1 5px 10px);
+  --pfe-washi-clip: polygon(2% 0, 100% 8%, 97% 100%, 0 86%);
+  --pfe-dots: radial-gradient(circle, var(--pfe-dot) 1.1px, transparent 1.25px) 12px 10px / 28px 28px;
+}
+
+/* ---------- the canonical DEX tokens (all 87), built from the palette ---------- */
+:root {
+  --dex-cap-h: 40px;
+  --dex-cap-bg: var(--pfe-chrome);
+  --dex-cap-ink: var(--pfe-chrome-ink);
+  --dex-cap-rule: var(--pfe-bar-edge);
+  --dex-cap-gem: linear-gradient(135deg, var(--pfe-mint), var(--pfe-gum));
+  --dex-cap-close: var(--pfe-grape);
+  --dex-cap-close-ink: #FFFDF8;
+  --dex-cap-shadow: var(--pfe-puff-sm);
+  --dex-cap-mark-hover: color-mix(in srgb, var(--pfe-mint) 14%, transparent);
+  --dex-cap-btn-hover: var(--pfe-mint-wash);
+  --dex-cap-gem-glow: 0 0 0 2px #FFFDF8;
+  --dex-menu-rule: var(--pfe-edge);
+  --dex-menu-shadow: var(--pfe-puff);
+  --dex-menu-sep: var(--pfe-edge-soft);
+  --dex-hint-ink: var(--pfe-on-app-mute);
+  --dex-hint-rule: var(--pfe-edge-soft);
+  --dex-panel: var(--pfe-panel);
+  --dex-panel-hi: var(--pfe-panel-hi);
+  --dex-panel-mid: var(--pfe-panel-mid);
+  --dex-well: var(--pfe-well);
+  --dex-strip: var(--pfe-chrome);
+  --dex-strip-ink: var(--pfe-chrome-ink);
+  --dex-strip-rule: var(--pfe-bar-edge);
+  --dex-strip-soft: color-mix(in srgb, var(--pfe-chrome-ink) 70%, transparent);
+  --dex-strip-soft-hi: color-mix(in srgb, var(--pfe-chrome-ink) 85%, transparent);
+  --dex-ghost: color-mix(in srgb, var(--pfe-on-app) 6%, transparent);
+  --dex-ghost-rule: var(--pfe-edge);
+  --dex-ghost-edge: color-mix(in srgb, var(--pfe-on-app) 30%, transparent);
+  --dex-paper: var(--pfe-surface);
+  --dex-paper-deep: var(--pfe-panel);
+  --dex-paper-deep-a90: color-mix(in srgb, var(--pfe-panel) 90%, transparent);
+  --dex-grid: var(--pfe-grid);
+  --dex-grid-major: var(--pfe-grid-major);
+  --dex-ink: var(--pfe-on-app);
+  --dex-mute: var(--pfe-on-app-mute);
+  --dex-mute-hi: color-mix(in srgb, var(--pfe-on-app-mute) 85%, var(--pfe-on-app));
+  --dex-mute-lo: var(--pfe-on-app-faint);
+  --dex-accent: var(--pfe-gum);
+  --dex-accent-hi: var(--pfe-gum-hi);
+  --dex-accent-lo: var(--pfe-gum-lo);
+  --dex-accent-a07: color-mix(in srgb, var(--pfe-gum) 7%, transparent);
+  --dex-accent-a16: color-mix(in srgb, var(--pfe-gum) 16%, transparent);
+  --dex-accent-a28: color-mix(in srgb, var(--pfe-gum) 28%, transparent);
+  --dex-accent-a45: color-mix(in srgb, var(--pfe-gum) 45%, transparent);
+  --dex-accent-a55: color-mix(in srgb, var(--pfe-gum) 55%, transparent);
+  --dex-warm: var(--pfe-mint-ink);
+  --dex-bad: var(--pfe-bad);
+  --dex-danger-soft: color-mix(in srgb, var(--pfe-bad) 28%, transparent);
+  --dex-stage-bg: #FFFDF7;
+  --dex-cap-bg-a22: color-mix(in srgb, var(--pfe-chrome) 22%, transparent);
+  --dex-cap-bg-a82: color-mix(in srgb, var(--pfe-chrome) 82%, transparent);
+  --dex-radius: 18px;
+  --dex-strip-h: 40px;
+  --dex-font: var(--pfe-font-ui);
+  --dex-font-chip: var(--pfe-font-ui);
+  --dex-font-mono: var(--pfe-font-mono);
+  --dex-win-shadow: var(--pfe-puff-win);
+  --dex-win-shadow-back: var(--pfe-puff);
+  --dex-win-shadow-front: var(--pfe-puff-win);
+  --dex-drop-shadow: var(--pfe-puff-sm);
+  --dex-pop-shadow: var(--pfe-puff);
+  --dex-sheet-shadow: var(--pfe-puff-win);
+  --dex-chip-shadow: var(--pfe-puff-sm);
+  --dex-backdrop: var(--pfe-scrim);
+  --dex-backdrop-lo: color-mix(in srgb, var(--pfe-scrim) 70%, transparent);
+  --dex-chip-ink: #FFFDF8;
+  --dex-scroll-size: 10px;
+  --dex-scroll-track: var(--pfe-scroll-track);
+  --dex-scroll-rule: var(--pfe-edge-soft);
+  --dex-scroll-thumb: var(--pfe-scroll);
+  --dex-scroll-thumb-edge: var(--pfe-scroll-track);
+  --dex-scroll-thumb-hover: var(--pfe-gum-hi);
+  /* chip (rom code tag in title bars): the deep gum sticker */
+  --dex-chip-bg: var(--pfe-gum-lo);
+  --dex-chip-fg: var(--dex-chip-ink);
+  --dex-chip-radius: 14px;
+  --dex-chip-bevel: var(--pfe-puff-sm);
+  /* shared controls: puffy cream keys */
+  --dex-btn-bg: var(--pfe-sheet);
+  --dex-btn-ink: var(--pfe-ink);
+  --dex-btn-rule: color-mix(in srgb, var(--pfe-ink) 12%, #FFFDF8);
+  --dex-btn-hover: var(--pfe-mint-wash);
+  --dex-btn-radius: 14px;
+  --dex-btn-bevel: var(--pfe-puff-sm);
+  /* fields: background stays per-rom (it depends on the surface under it) */
+  --dex-field-ink: var(--pfe-ink);
+  --dex-field-rule: color-mix(in srgb, var(--pfe-ink) 18%, transparent);
+  --dex-field-radius: 14px;
+  --dex-field-focus: var(--pfe-mint);
+  color-scheme: light;
+}
+
+/* ---------- the core names dex-base derives (set here so a skin never leans on a fallback) ---------- */
+:root {
+  --dex-bg: var(--pfe-app);
+  --dex-surface: var(--pfe-surface);
+  --dex-surface-2: var(--pfe-sheet);
+  --dex-surface-sunk: var(--pfe-well);
+  --dex-chrome: var(--pfe-chrome);
+  --dex-chrome-ink: var(--pfe-chrome-ink);
+  --dex-ink-soft: var(--pfe-on-app-mute);
+  --dex-ink-faint: var(--pfe-on-app-faint);
+  --dex-border: var(--pfe-edge);
+  --dex-border-soft: var(--pfe-edge-soft);
+  --dex-border-w: 1.5px;
+  --dex-accent-2: var(--pfe-mint);
+  --dex-accent-ink: #FFFDF8;
+  --dex-focus: var(--pfe-mint);
+  --dex-good: var(--pfe-mint-ink);
+  --dex-warn: var(--pfe-warn);
+  --dex-info: var(--pfe-mint-ink);
+  /* a sticker tin, not a rainbow: gum, lemon-brown, mint, teal, grape, tan, slate, dusty rose (none is detective red) */
+  --dex-tag-1: #B85A6A;
+  --dex-tag-2: #B58A1E;
+  --dex-tag-3: #2F8A68;
+  --dex-tag-4: #1E6E74;
+  --dex-tag-5: #6B3A55;
+  --dex-tag-6: #9A6B45;
+  --dex-tag-7: #55677A;
+  --dex-tag-8: #C06A8C;
+  --dex-font-display: var(--pfe-font-ui);
+  --dex-font-hand: var(--pfe-font-hand);
+  --dex-radius-sm: 14px;
+  --dex-bg-image: none;
+  --dex-surface-image: none;
+  --dex-shadow-tint: #3A2A32;
+  --dex-house-io: var(--pfe-house-io);
+  --dex-house-cu: var(--pfe-house-cu);
+  --dex-house-ab: var(--pfe-house-ab);
+  --dex-house-dx: var(--pfe-house-dx);
+  --dex-house-tps: var(--pfe-house-tps);
+}
+
+/* ---------- the roles (dex-base section 2b: one answer per job) ---------- */
+:root {
+  /* surfaces: app > panel > card > slip, plus fields, pop-ups and selection */
+  --dex-role-app: var(--pfe-app);
+  --dex-role-app-image: none;
+  --dex-role-app-ink: var(--pfe-on-app);
+  --dex-role-panel: var(--pfe-panel);
+  --dex-role-panel-ink: var(--pfe-panel-ink);
+  --dex-role-panel-head: var(--pfe-panel-head);
+  --dex-role-card: var(--pfe-sheet);
+  --dex-role-card-image: none;
+  --dex-role-card-ink: var(--pfe-ink);
+  --dex-role-card-head: var(--pfe-ink);
+  --dex-role-card-edge: var(--pfe-diecut);
+  --dex-role-card-radius: 18px;
+  --dex-role-card-shadow: var(--pfe-puff);
+  --dex-role-ink: var(--pfe-on-app);
+  --dex-role-mute: var(--pfe-on-app-mute);
+  --dex-role-faint: var(--pfe-on-app-faint);
+  --dex-role-link: var(--pfe-mint-ink);
+  --dex-role-field: var(--pfe-field);
+  --dex-role-field-ink: var(--pfe-ink);
+  --dex-role-field-edge: color-mix(in srgb, var(--pfe-ink) 18%, transparent);
+  --dex-role-field-focus: var(--pfe-mint);
+  --dex-role-field-bevel: inset 0 1px 2px color-mix(in srgb, var(--pfe-ink) 8%, transparent);
+  --dex-role-field-radius: 14px;
+  --dex-role-pop: var(--pfe-sheet);
+  --dex-role-pop-ink: var(--pfe-ink);
+  --dex-role-pop-edge: var(--pfe-diecut);
+  --dex-role-pop-radius: 20px 20px 20px 8px;
+  --dex-role-pop-shadow: var(--pfe-puff);
+  --dex-role-scrim: var(--pfe-scrim);
+  --dex-role-hover: var(--pfe-hover);
+  --dex-role-select: var(--pfe-lemon);
+  --dex-role-select-ink: var(--pfe-ink);
+  --dex-role-select-mark: var(--pfe-mark);
+  --dex-role-code: var(--pfe-field);
+  --dex-role-code-ink: var(--pfe-mute);
+  /* lines and shape */
+  --dex-role-edge: var(--pfe-edge);
+  --dex-role-edge-soft: var(--pfe-edge-soft);
+  --dex-role-edge-w: 1.5px;
+  --dex-role-radius: 18px;
+  --dex-role-radius-sm: 14px;
+  --dex-role-shadow: var(--pfe-puff);
+  --dex-role-glow: transparent;
+  /* type */
+  --dex-role-font: var(--pfe-font-ui);
+  --dex-role-font-body: var(--pfe-font-ui);
+  --dex-role-font-label: var(--pfe-font-ui);
+  --dex-role-font-mono: var(--pfe-font-mono);
+  --dex-role-label-case: none;
+  --dex-role-label-track: 0.04em;
+  --dex-role-control-size: 11px;
+  /* title bar: a floating cream sticker on a mint album spine, with a strip of washi */
+  --dex-role-bar: var(--pfe-chrome);
+  --dex-role-bar-ink: var(--pfe-chrome-ink);
+  --dex-role-bar-edge: var(--pfe-bar-edge);
+  --dex-role-bar-edge-w: 1.5px;
+  --dex-role-bar-radius: 16px;
+  --dex-role-bar-shadow: var(--pfe-puff-sm);
+  --dex-role-bar-margin: 6px 8px 4px;
+  --dex-role-bar-h: 40px;
+  --dex-role-bar-font: var(--pfe-font-ui);
+  --dex-role-bar-weight: 700;
+  --dex-role-bar-size: 15px;
+  --dex-role-bar-track: 0.02em;
+  --dex-role-bar-case: none;
+  --dex-role-bar-spine: linear-gradient(90deg, color-mix(in srgb, var(--pfe-mint) 80%, #1A6B54), var(--pfe-mint-hi));
+  --dex-role-bar-spine-w: 10px;
+  --dex-role-bar-spine-edge: color-mix(in srgb, #FFFDF8 40%, transparent);
+  --dex-role-bar-tape: var(--pfe-washi);
+  --dex-role-bar-tape-show: block;
+  --dex-role-bar-tape-edge: color-mix(in srgb, var(--pfe-mint) 45%, transparent);
+  --dex-role-bar-tape-clip: var(--pfe-washi-clip);
+  --dex-role-bar-tape-rot: -3deg;
+  --dex-role-bar-stamp-show: none;
+  --dex-role-bar-stamp-ink: var(--pfe-stamp-ink);
+  --dex-role-chip: var(--pfe-gum-lo);
+  --dex-role-chip-ink: #FFFDF8;
+  --dex-role-chip-edge: #FFFDF8;
+  --dex-role-chip-radius: 14px;
+  --dex-role-chip-bevel: var(--pfe-puff-sm);
+  --dex-role-code-tag-ink: var(--pfe-chrome-ink);
+  --dex-role-code-tag-edge: var(--pfe-edge-soft);
+  /* window buttons: round cream stickers; close is grape, never red */
+  --dex-role-cap-btn: var(--pfe-sheet);
+  --dex-role-cap-btn-ink: var(--pfe-ink);
+  --dex-role-cap-btn-edge: color-mix(in srgb, var(--pfe-ink) 18%, #FFFDF8);
+  --dex-role-cap-btn-hover: var(--pfe-mint-wash);
+  --dex-role-cap-btn-close: var(--pfe-grape);
+  --dex-role-cap-btn-close-ink: #FFFDF8;
+  --dex-role-cap-btn-radius: 999px;
+  --dex-role-cap-btn-bevel: var(--pfe-puff-sm);
+  --dex-role-cap-btn-size: 20px;
+  /* buttons and tabs */
+  --dex-role-btn: var(--pfe-sheet);
+  --dex-role-btn-ink: var(--pfe-ink);
+  --dex-role-btn-edge: color-mix(in srgb, var(--pfe-ink) 12%, #FFFDF8);
+  --dex-role-btn-hover: var(--pfe-mint-wash);
+  --dex-role-btn-hover-ink: var(--pfe-ink);
+  --dex-role-btn-active: var(--pfe-gum-wash);
+  --dex-role-btn-bevel: var(--pfe-puff-sm);
+  --dex-role-btn-bevel-in: var(--pfe-puff-in);
+  --dex-role-btn-radius: 14px;
+  --dex-role-btn-font: var(--pfe-font-ui);
+  --dex-role-btn-weight: 700;
+  --dex-role-btn-case: none;
+  --dex-role-btn-track: 0;
+  --dex-role-btn-primary: var(--pfe-gum-lo);
+  --dex-role-btn-primary-ink: #FFFDF8;
+  --dex-role-btn-primary-hover: var(--pfe-gum-deep);
+  --dex-role-btn-primary-edge: #FFFDF8;
+  --dex-role-tab: transparent;
+  --dex-role-tab-ink: var(--pfe-on-app-mute);
+  --dex-role-tab-on: var(--pfe-sheet);
+  --dex-role-tab-on-ink: var(--pfe-ink);
+  --dex-role-tab-edge: #FFFDF8;
+  --dex-role-tab-radius: 14px 14px 0 0;
+  /* cabinet: the drawer is the album page; slips are stickers on it */
+  --dex-role-cab: var(--pfe-paper-deep);
+  --dex-role-cab-image: none;
+  --dex-role-cab-ink: var(--pfe-ink);
+  --dex-role-cab-edge: color-mix(in srgb, var(--pfe-ink) 8%, #FFFDF8);
+  --dex-role-cab-radius: 18px;
+  --dex-role-cab-shadow: var(--pfe-puff-sm);
+  --dex-role-cab-head: color-mix(in srgb, var(--pfe-mint-wash) 55%, var(--pfe-paper-deep));
+  --dex-role-cab-head-ink: #6E5460;
+  --dex-role-cab-head-font: var(--pfe-font-ui);
+  --dex-role-cab-tab: var(--pfe-paper-deep);
+  --dex-role-cab-tab-ink: #6E5460;
+  --dex-role-cab-tab-on: var(--pfe-sheet);
+  --dex-role-cab-tab-on-ink: var(--pfe-ink);
+  --dex-role-cab-label: #6E5460;
+  --dex-role-slip: var(--pfe-sheet);
+  --dex-role-slip-ink: var(--pfe-ink);
+  --dex-role-slip-edge: #FFFDF8;
+  --dex-role-slip-radius: 14px;
+  --dex-role-slip-shadow: var(--pfe-puff-sm);
+  --dex-role-slip-strip-w: 4px;
+  --dex-role-slip-key-mix: 18%;
+  --dex-role-pin-radius: 14px;
+  --dex-role-pin-mix: 16%;
+  --dex-role-pin-strip-w: 2px;
+  --dex-role-sub: #FFF7FB;
+  --dex-role-sub-ink: var(--pfe-ink);
+  --dex-role-stamp-bg: var(--pfe-sheet);
+  --dex-role-stamp-border: 2px solid;
+  --dex-role-stamp-radius: 10px;
+  --dex-role-stamp-rot: -2deg;
+  --dex-role-stamp-font: var(--pfe-font-ui);
+  --dex-role-stamp-shadow: var(--pfe-puff-sm);
+  /* the page (ROSEDOC MED): a writing sheet stays a writing sheet */
+  --dex-role-page: #FFF8EE;
+  --dex-role-page-ink: #3A2A32;
+  --dex-role-page-mute: #6E5460;
+  --dex-role-page-rule: #E8D9C8;
+  --dex-role-page-code: #F4EBDC;
+  --dex-role-page-link: #16755B;
+  --dex-role-page-font: var(--pfe-font-page);
+  --dex-role-page-font-mono: var(--pfe-font-mono);
+  /* menus and the desk (the Surface) */
+  --dex-role-menu: var(--pfe-sheet);
+  --dex-role-menu-image: none;
+  --dex-role-menu-ink: var(--pfe-ink);
+  --dex-role-menu-edge: #FFFDF8;
+  --dex-role-menu-radius: 18px;
+  --dex-role-menu-shadow: var(--pfe-puff);
+  --dex-role-data-mix: 50%;
+  --dex-role-data-ink: var(--pfe-ink);
+  --dex-role-desk: var(--pfe-table);
+  --dex-role-desk-image: var(--pfe-dots);
+  --dex-role-desk-grid: transparent;
+  --dex-role-desk-grid-major: transparent;
+  /* scrollbars (solid colors: scrollbar-color takes no gradient) */
+  --dex-role-scroll: var(--pfe-scroll);
+  --dex-role-scroll-track: var(--pfe-scroll-track);
+}
+
+/* ---------- maker accents never recolor the set (html[data-maker] outranks :root) ---------- */
+:root,
+html[data-maker],
+html[data-maker][data-scheme="dark"],
+html[data-maker][data-scheme="light"] {
+  --dex-hover: var(--pfe-hover);
+  --dex-accent: var(--pfe-gum);
+  --dex-accent-hi: var(--pfe-gum-hi);
+  --dex-accent-lo: var(--pfe-gum-lo);
+  --dex-accent-a07: color-mix(in srgb, var(--pfe-gum) 7%, transparent);
+  --dex-accent-a16: color-mix(in srgb, var(--pfe-gum) 16%, transparent);
+  --dex-accent-a28: color-mix(in srgb, var(--pfe-gum) 28%, transparent);
+  --dex-accent-a45: color-mix(in srgb, var(--pfe-gum) 45%, transparent);
+  --dex-accent-a55: color-mix(in srgb, var(--pfe-gum) 55%, transparent);
+  --dex-accent-wash: var(--pfe-gum-wash);
+  --dex-cap-rule: var(--pfe-bar-edge);
+  --dex-strip-rule: var(--pfe-bar-edge);
+  --dex-scroll-rule: var(--pfe-edge-soft);
+  --dex-scroll-thumb: var(--pfe-scroll);
+}

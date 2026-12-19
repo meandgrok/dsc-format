@@ -1,0 +1,13 @@
+/* POCKET_WWW / cc.tfc - retired (skinroles 20261119).
+ * THE FILE CABINET now paints its header (dex-shell), lists, crates, fields, buttons, pops and
+ * house strips from the shared --dex-role-* answers (its app.css maps every --tfc-* token to them),
+ * so POCKET_WWW says all it needs in its role answers (roms/_all.css). */
+
+/* WWW_HOUSES 20261213: roms/_all.css now carries the original real house colors (no longer muted). CU gold #c9892d is
+ * about 3:1 as small text on www's white, so the few places THE FILE CABINET writes text in a house color
+ * read in CU's dark ink #7a4d0c (about 7.3:1); strips, borders and tiles keep the true gold. */
+.sidecar[data-house="cu"] .cab-place,
+.sidecar[data-house="cu"] .cab-fold::before,
+.sidecar[data-house="cu"] .cab-loom .sep,
+.sidecar[data-house="cu"] .cab-thread .sep,
+.crate-rel { color: #7a4d0c; }

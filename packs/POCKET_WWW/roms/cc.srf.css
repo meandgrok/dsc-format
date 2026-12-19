@@ -1,0 +1,507 @@
+/* POCKET_WWW / cc.srf
+ * EXTENSION: MED-level Pocket Go WWW chrome (verbatim values from the original www.css):
+ * gray #6e6e6e frame, 1px bevels, chunky gray buttons, #d4d0c8 fields,
+ * navy #0000cd active/selection, white paper only on content panes,
+ * 3px radius max, JetBrains Mono / Courier New. Tokens.css values are unchanged.
+ * The live Surface desk shell (cc.srf): gray desk, navy strip, gray taskbar.
+ */
+
+/* Desk tokens: --dex-paper is white (content). The desk itself uses the gray frame. */
+:root {
+  --srf-paper: #6e6e6e;
+  --srf-paper-deep: #5a5a5a;
+  --srf-grid: #00000028;
+  --srf-grid-major: #00000044;
+  --srf-ink: #111;
+  --srf-mute: #222;
+  --srf-strip: #6e6e6e;
+  --srf-strip-ink: #fff;
+  --srf-strip-rule: #0000cd;
+  --srf-radius: 3px;
+  --srf-font: "JetBrains Mono", "Courier New", Consolas, monospace;
+  --srf-font-chip: "JetBrains Mono", "Courier New", Consolas, monospace;
+  --srf-cap-bg: #0000cd;
+  --srf-cap-ink: #fff;
+  --srf-cap-rule: #0000cd;
+  --srf-plum: #0000cd;
+  --srf-plum-hi: #1a3aff;
+  --srf-gold: #0000cd;
+  --srf-gold-hi: #1a3aff;
+  --srf-gold-lo: #0000a8;
+  --srf-win-shadow: 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+  --dex-paper-deep-a90: #8a8a8ae6;
+  --dex-radius: 3px;
+  --dex-hover: #0000cd55;
+}
+
+html, body {
+  background: #6e6e6e;
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-viewport {
+  background-color: #6e6e6e;
+}
+.srf-hello {
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-hello-big {
+  color: #0000cd;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+/* top strip — navy title bar, like the original WWW window titles */
+.srf-strip {
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  background-color: #0000cd;
+  color: #fff;
+  border-bottom: 1px solid #0000cd;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-chip {
+  background: #4a4a4a;
+  color: #fff;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff33, inset -1px -1px 0 #00000044;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+.srf-chip:hover { background: #5a5a5a; }
+.srf-whisper,
+.srf-zoom-reset {
+  color: #fff;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  opacity: 0.9;
+}
+.srf-zoom-reset:hover { opacity: 1; color: #fff; }
+
+/* rom windows: gray frame + the original shell bevel (caption is inside the rom) */
+.srf-win {
+  background: #6e6e6e;
+  border-style: solid;
+  border-width: 2px 1px 1px 2px;
+  border-color: #00000066 #ffffff44 #ffffff44 #00000066;
+  border-radius: 0;
+  box-shadow: 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+  overflow: hidden;
+}
+.srf-win.is-front {
+  box-shadow: 2px 2px 0 #00000066, -1px -1px 0 #ffffff66;
+}
+.srf-win.is-hand-over {
+  outline: 2px solid #0000cd;
+  outline-offset: 1px;
+}
+.srf-win-grip {
+  background: #8a8a8a;
+  border: 1px solid #00000066;
+  border-radius: 0;
+}
+.srf-win-zoom,
+.srf-win-shade {
+  background: #d4d0c8;
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  border-radius: 0;
+}
+.srf-hand {
+  background: gray;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+
+/* taskbar */
+.srf-dock {
+  background: #6e6e6e;
+  border-top: 1px solid #00000044;
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset 0 1px 0 #ffffff44;
+}
+.srf-dock-burger {
+  background: gray;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 3px;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+.srf-dock-burger span {
+  background: #111;
+  border-radius: 0;
+}
+.srf-dock-burger:hover,
+.srf-dock-burger[aria-expanded="true"] {
+  background: #c0c0c0;
+}
+.srf-dock-grok {
+  background: gray;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 3px;
+  opacity: 1;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+  filter: none;
+}
+.srf-dock-grok:hover {
+  background: #c0c0c0;
+  color: #111;
+  opacity: 1;
+}
+.srf-dock-grok.is-on {
+  background: #0000cd;
+  color: #fff;
+  opacity: 1;
+  filter: none;
+  border-color: #000088;
+}
+.srf-dock-search {
+  background: #d4d0c8;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #00000022, inset -1px -1px 0 #ffffff88;
+}
+.srf-dock-search input {
+  background: transparent;
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-dock-search:focus-within {
+  background: #ebe6dc;
+  border-color: #0000cd;
+  box-shadow: inset 1px 1px 0 #00000018, 0 0 0 1px #0000cd55;
+}
+.srf-pill {
+  background: #8a8a8a;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  opacity: 1;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+.srf-pill-code {
+  background: #4a4a4a;
+  color: #fff;
+}
+.srf-pill:hover {
+  background: #c0c0c0;
+  color: #111;
+}
+.srf-pill.is-open {
+  background: #d4d0c8;
+  border-color: #00000066;
+}
+.srf-pill.is-open .srf-pill-code {
+  background: #0000cd;
+  color: #fff;
+}
+.srf-pill.is-focus {
+  background: #0000cd;
+  color: #fff;
+  border-color: #000088;
+  box-shadow: inset 1px 1px 0 #ffffff44, inset -1px -1px 0 #00000055;
+}
+.srf-pill.is-focus .srf-pill-code {
+  background: #0000a8;
+  color: #fff;
+}
+.srf-pill.is-focus::after {
+  background: #fff;
+  border-radius: 0;
+}
+.srf-pill.is-min {
+  background: #6e6e6e;
+  border: 1px dashed #00000066;
+  opacity: 0.8;
+}
+.srf-dock-pct,
+.srf-dock-clock {
+  background: gray;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+  min-height: 22px;
+  padding: 0 6px;
+}
+.srf-dock-pct:hover {
+  background: #c0c0c0;
+  color: #111;
+}
+.srf-dock-right input[type="range"] {
+  accent-color: #0000cd;
+}
+
+/* start / find-a-rom menu */
+.bm,
+.srf-dock-menu {
+  background: gray;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 0;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+.bm-search {
+  background: #d4d0c8;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #00000022, inset -1px -1px 0 #ffffff88;
+}
+.bm-search input {
+  background: transparent;
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.bm-search:focus-within {
+  background: #ebe6dc;
+  border-color: #0000cd;
+}
+.bm-head,
+.bm-title,
+.bm-note {
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.bm-tile,
+.bm-row,
+.bm-foot button,
+.srf-dock-menu button {
+  background: #8a8a8a;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+.bm-tile:hover,
+.bm-row:hover,
+.bm-foot button:hover,
+.srf-dock-menu button:hover {
+  background: #0000cd;
+  color: #fff;
+}
+
+/* CAB side dock */
+.srf-cab {
+  background: #d4d0c8;
+  border-left: 2px solid #00000066;
+  box-shadow: -2px 0 0 #ffffff44;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+body.cab-left .srf-cab {
+  border-right: 2px solid #00000066;
+  border-left: 0;
+}
+.srf-cab-bar {
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  background-color: #0000cd;
+  color: #fff;
+  border-bottom: 1px solid #0000cd;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-cab-chip {
+  background: #4a4a4a;
+  color: #fff;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-cab-bar button {
+  background: #8a8a8a;
+  color: #1a1a1a;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+.srf-cab-bar button:hover {
+  background: #c0c0c0;
+  color: #111;
+}
+.srf-cab-bar button.is-on {
+  background: #0000cd;
+  color: #fff;
+  border-color: #000088;
+}
+.srf-cab iframe {
+  background: #ffffff;
+  border-top: 1px solid #00000066;
+}
+.srf-cab-tab {
+  background: #4a4a4a;
+  color: #fff;
+  border: 1px solid #00000066;
+  border-radius: 3px 0 0 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+body.cab-left .srf-cab-tab {
+  border-radius: 0 3px 3px 0;
+}
+
+/* dialogs, skins, settings */
+.srf-ask,
+.srf-settings,
+.srf-skins {
+  background: #d4d0c8;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 0;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+.srf-ask-title {
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  background-color: #0000cd;
+  color: #fff;
+  font-weight: 700;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  border: 1px solid #0000cd;
+  margin: -8px -8px 8px;
+  padding: 5px 8px;
+}
+.srf-ask input[type="text"],
+.srf-ask input[type="search"] {
+  background: #d4d0c8;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #00000022, inset -1px -1px 0 #ffffff88;
+}
+.srf-ghost,
+.srf-keep {
+  background: #8a8a8a;
+  color: #1a1a1a;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+.srf-ghost:hover {
+  background: #c0c0c0;
+  color: #111;
+}
+.srf-keep {
+  background: #0000cd;
+  color: #fff;
+  border-color: #000088;
+  box-shadow: inset 1px 1px 0 #ffffff44, inset -1px -1px 0 #00000055;
+}
+.srf-skin {
+  background: #d4d0c8;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+}
+.srf-skin.is-on {
+  border-color: #0000cd;
+  background: #ebe6dc;
+  box-shadow: 0 0 0 1px #0000cd55;
+}
+.srf-skin-sw {
+  border: 1px solid #00000066;
+  border-radius: 0;
+}
+.srf-ctx,
+.srf-chip-menu,
+.srf-menu,
+.srf-drop {
+  background: gray;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  border-radius: 0;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+.srf-ctx button:hover,
+.srf-chip-menu button:hover,
+.srf-drop button:hover {
+  background: #0000cd;
+  color: #fff;
+}
+
+/* camera pins */
+.srf-pin,
+.srf-pin-add {
+  background: #8a8a8a;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}
+.srf-pin.is-on {
+  box-shadow: 0 0 0 1px #0000cd;
+}
+.srf-pin-go,
+.srf-pin-x,
+.srf-pin-add {
+  color: #111;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-pin-go:hover,
+.srf-pin-add:hover {
+  background: #c0c0c0;
+}
+
+/* groups / profile tabs */
+.srf-grp-bar,
+.srf-ptab-head,
+.srf-who-head {
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  background-color: #0000cd;
+  color: #fff;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  border-color: #0000cd;
+}
+.srf-ptab,
+.srf-who,
+.srf-who-menu {
+  background: #d4d0c8;
+  color: #111;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-who-item:hover,
+.srf-who-item.is-on {
+  background: #0000cd;
+  color: #fff;
+}
+
+/* desk-style editor chrome (the editor body stays a readable typography surface) */
+.srf-ds {
+  background: #d4d0c8;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow: inset -1px -1px 0 #00000033, inset 1px 1px 0 #ffffff66, 1px 1px 0 #ffffff66, -1px -1px 0 #00000066;
+}
+.srf-ds-bar,
+.srf-ds-title {
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  background-color: #0000cd;
+  color: #fff;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-ds-file,
+.srf-ds-side,
+.srf-ds-note {
+  background: #d4d0c8;
+  color: #111;
+  border-color: #00000066;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+.srf-ds-clr,
+.srf-ds-row button {
+  background: #8a8a8a;
+  color: #1a1a1a;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033;
+}

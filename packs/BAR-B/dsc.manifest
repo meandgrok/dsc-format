@@ -1,0 +1,20 @@
+{
+  "code": "cc.brb",
+  "name": "BAR-B",
+  "version": 1,
+  "scheme": "light",
+  "builtin": false,
+  "set": "Glossy doll-box pink: day, night and hot",
+  "tints": [
+    "day",
+    "night",
+    "hot"
+  ],
+  "preview": [
+    "#FFF8FB",
+    "#F6D4E4",
+    "#E0218A",
+    "#C9A86A",
+    "#3B1A2C"
+  ]
+}

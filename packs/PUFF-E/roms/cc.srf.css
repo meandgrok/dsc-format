@@ -1,0 +1,51 @@
+/* PUFF-E.dsc / roms/cc.srf.css - Surface. The desk, strip, dock and menu come from the roles; this keeps the few
+ * gum-colored bits readable (flat deep-gum sticker for the OS chip, text-strength gum for the clock and zoom). */
+:root[data-dsc-skin] .srf-chip {
+  background: var(--pfe-gum-lo);
+  color: #FFFDF8;
+  border: 1.5px solid #FFFDF8;
+  border-radius: 999px;
+  box-shadow: var(--pfe-puff-sm);
+}
+:root[data-dsc-skin] .srf-dock-clock { color: var(--pfe-gum-text); }
+:root[data-dsc-skin] .srf-zoom-reset { opacity: 1; color: var(--dex-role-mute); }
+/* the code tag inside the front window's pill: a deeper gum behind cream text */
+:root[data-dsc-skin] { --srf-p-pinned: 1; --srf-p-rest: 0.94; --srf-p-on-code-bg: color-mix(in srgb, var(--pfe-gum-deep) 70%, transparent); }
+
+/* ---- the Surface's own dialogs (Skins, Settings, path ask) ----
+ * The stock rule that styles .srf-ask is scoped under body.is-takeover in app.css, so in normal use these dialogs
+ * fall back to the browser's plain white box with a black frame (in every skin). PUFF-E dresses them as cream
+ * stickers; the rom file itself is untouched. Ink goes plum, since the sticker is cream in both colorways. */
+:root[data-dsc-skin] .srf-ask {
+  border: 2px solid #FFFDF8;
+  border-radius: 20px 20px 20px 8px;
+  padding: 16px 18px;
+  min-width: 460px;
+  background: var(--dex-role-pop);
+  color: var(--pfe-ink);
+  box-shadow: var(--pfe-puff-win);
+  --srf-ink: var(--pfe-ink);
+  --srf-mute: var(--pfe-mute);
+  --srf-cap-rule: color-mix(in srgb, var(--pfe-ink) 18%, #FFFDF8);
+  --srf-cap-bg: var(--pfe-field);
+  --srf-plum: var(--pfe-gum-deep);
+  --srf-gold: var(--pfe-gum-lo);
+  --srf-gold-hi: var(--pfe-gum-deep);
+  --srf-gold-lo: var(--pfe-gum-deep);
+  --dex-ghost-edge: color-mix(in srgb, var(--pfe-ink) 22%, #FFFDF8);
+}
+:root[data-dsc-skin] .srf-ask::backdrop { background: var(--pfe-scrim); }
+:root[data-dsc-skin] .srf-ask .srf-ghost,
+:root[data-dsc-skin] .srf-ask .srf-keep {
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 700;
+  box-shadow: var(--pfe-puff-sm);
+}
+:root[data-dsc-skin] .srf-ask .srf-ghost { background: var(--pfe-sheet); }
+:root[data-dsc-skin] .srf-ask .srf-keep { color: #FFFDF8; border-color: #FFFDF8; }
+:root[data-dsc-skin] .srf-ask .srf-skin { border-radius: 14px; }
+:root[data-dsc-skin] .srf-ask .srf-skin.is-on { background: var(--pfe-gum-wash); border-color: var(--pfe-mark); }
+
+/* the dock's search is a cream field in both colorways, so its hint glyph and placeholder stay plum-gray */
+:root[data-dsc-skin] .srf-dock-search { --srf-ds-mute: #745A66; }

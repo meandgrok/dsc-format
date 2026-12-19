@@ -1,0 +1,4 @@
+/* POCKET_WWW / kronos.mom - retired (skinroles2 20261119).
+ * MOMQUIZ now paints its header (dex-shell), card, word pills, fields and buttons from the shared
+ * --dex-role-* answers (its app.css maps every --mq-* token to them), so POCKET_WWW says all it needs
+ * in its role answers (roms/_all.css). */

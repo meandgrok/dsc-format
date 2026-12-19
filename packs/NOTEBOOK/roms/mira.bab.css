@@ -1,0 +1,12 @@
+/* NOTEBOOK / mira.bab
+ * Flourish only: composition-book ruling on the nameplate.
+ * Surfaces and cloth come from BAB's :root[data-dsc-skin] map.
+ */
+:root[data-dsc-skin="kronos.nbk"] .pn-book-plate {
+  background-color: var(--dex-role-page, var(--dex-role-card));
+  background-image: linear-gradient(
+    var(--dex-role-page-rule, var(--dex-role-edge-soft)) 1px,
+    transparent 1px
+  );
+  background-size: 100% 0.55rem;
+}

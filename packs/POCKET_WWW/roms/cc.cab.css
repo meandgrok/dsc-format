@@ -1,0 +1,267 @@
+/* POCKET_WWW / cc.cab - www × cabinet houses (WWW_HOUSES 20261213).
+ * The header, path bar and status still paint from the shared --dex-role-* answers (roms/_all.css,
+ * skinroles 20261119). Inside the cabinet each house is its own full Win 3.1 booth in its real
+ * cabinet colors (term-io/ab/cu/dx/tps.css), not the www blue: booth wood, paper slips, house rule.
+ * Square corners and 1px bevels only. */
+[data-house="io"] { --wh-add-bg: #c4a574; --wh-add-ink: #1c2620; --wh-booth: #2a3a32; --wh-booth-hi: #3c4e44; --wh-ink: #efe6d0; --wh-mute: #b0bca6; --wh-rule: #c4a574; --wh-badge: #f7f1dc; --wh-paper: #f7f1dc; --wh-paper-ink: #243028; --wh-paper-key: #3d6b48; --wh-edge: #c4b898; }
+[data-house="ab"] { --wh-add-bg: #c4202a; --wh-add-ink: #f4e4d4; --wh-booth: #16090b; --wh-booth-hi: #2a1010; --wh-ink: #f4e4d4; --wh-mute: #c09a90; --wh-rule: #c4202a; --wh-badge: #e6d2a8; --wh-paper: #e6d2a8; --wh-paper-ink: #1a0c0c; --wh-paper-key: #8a3038; --wh-edge: #c4a878; }
+[data-house="cu"] { --wh-add-bg: #c9892d; --wh-add-ink: #24180c; --wh-booth: #24180c; --wh-booth-hi: #342410; --wh-ink: #f4e6c8; --wh-mute: #c4a070; --wh-rule: #c9892d; --wh-badge: #ffc14a; --wh-paper: #f7f0dc; --wh-paper-ink: #2a2010; --wh-paper-key: #8a5a18; --wh-edge: #c4b090; }
+[data-house="dx"] { --wh-add-bg: #55ffff; --wh-add-ink: #0000aa; --wh-booth: #0000aa; --wh-booth-hi: #1010c0; --wh-ink: #ffffff; --wh-mute: #55ffff; --wh-rule: #55ffff; --wh-badge: #ffff55; --wh-paper: #000088; --wh-paper-ink: #ffffff; --wh-paper-key: #ffff55; --wh-edge: #55ffff; }
+[data-house="tps"] { --wh-add-bg: #c42820; --wh-add-ink: #eef0e4; --wh-booth: #1c1e18; --wh-booth-hi: #2e3028; --wh-ink: #e0e2d4; --wh-mute: #a4a694; --wh-rule: #c42820; --wh-badge: #eef0e4; --wh-paper: #eef0e4; --wh-paper-ink: #1c1e18; --wh-paper-key: #6a6c60; --wh-edge: #8a8c78; }
+
+/* the booth: every working token inside the cabinet answers from the house */
+.sidecar[data-house] {
+  --cab: var(--wh-rule);
+  --cb-ink: var(--wh-ink);
+  --cb-mute: var(--wh-mute);
+  --cb-side: var(--wh-booth);
+  --cb-cap-rule: var(--wh-rule);
+  --cb-field-bg: var(--wh-paper);
+  --cb-field-bg-2: var(--wh-paper);
+  --cb-field-ink: var(--wh-paper-ink);
+  --cb-field-ink-2: var(--wh-paper-ink);
+  --cb-field-rule: var(--wh-edge);
+  --cb-field-radius: 0;
+  --cb-btn-bg: var(--wh-booth-hi);
+  --cb-btn-hover: var(--wh-booth);
+  --cb-btn-ink: var(--wh-ink);
+  --cb-btn-rule: var(--wh-rule);
+  --cb-btn-radius: 0;
+  --cb-btn-bevel: inset 1px 1px 0 #ffffff33, inset -1px -1px 0 #00000088;
+  --cb-go: var(--wh-rule);
+  --cb-go-ink: var(--wh-booth);
+  color: var(--wh-ink);
+  background: linear-gradient(180deg, var(--wh-booth-hi) 0 3.1rem, var(--wh-booth) 3.1rem);
+  border-left: 4px solid var(--wh-rule);
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 #ffffff14, inset -1px -1px 0 #00000088;
+}
+.sidecar[data-house="ab"] {
+  background: repeating-linear-gradient(0deg, rgba(80, 0, 0, .16) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--wh-booth-hi) 0 3.1rem, var(--wh-booth) 3.1rem);
+}
+.sidecar[data-house="tps"] {
+  background: radial-gradient(circle at 14% 12%, rgba(255, 255, 255, .09) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 22%, rgba(180, 210, 255, .07) 0 1px, transparent 1.6px),
+    linear-gradient(180deg, #2a2e26 0%, #161814 100%);
+}
+.sidecar[data-house] .cab-bar { border-bottom: 2px solid var(--wh-rule); gap: 6px; padding: 6px; }
+.sidecar[data-house] .cab-place { color: var(--wh-ink); font-weight: 600; }
+.sidecar[data-house] .cab-fold { color: var(--wh-mute); }
+.sidecar[data-house] .cab-fold::before { color: var(--wh-rule); }
+.sidecar[data-house] button, .sidecar[data-house] select { border-radius: 0; }
+/* CAB_HEADER 20261213: Add field / Add note. The www chrome's raised button (3px, bold, mono, bevel out,
+   pressed bevel in), only the fill is the house color. */
+.sidecar[data-house] .cab-add {
+  background: var(--wh-add-bg); color: var(--wh-add-ink);
+  border: 1px solid var(--dex-role-btn-edge, rgba(0, 0, 0, .634)); border-radius: var(--dex-role-btn-radius, 3px);
+  box-shadow: var(--dex-role-btn-bevel, inset 1px 1px 0 #ffffff55, inset -1px -1px 0 #00000033);
+  font-family: var(--dex-role-btn-font, inherit); font-weight: var(--dex-role-btn-weight, 700); letter-spacing: var(--dex-role-btn-track, .02em);
+}
+.sidecar[data-house] .cab-add:hover { filter: brightness(1.12); }
+.sidecar[data-house] .cab-add:active { filter: brightness(.88); box-shadow: var(--dex-role-btn-bevel-in, inset 1px 1px 0 #00000033, inset -1px -1px 0 #ffffff66); }
+
+/* house tab strip: always visible, one click, each tab in its own house colors */
+.cab-tabs { display: flex; flex: 1 1 auto; min-width: 0; gap: 3px; }
+.cab-tab {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 3px 2px 2px; margin: 0;
+  color: var(--wh-badge); background: var(--wh-booth);
+  border: 1px solid #000000; border-bottom: 3px solid var(--wh-rule); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff44, inset -1px -1px 0 #00000088;
+  cursor: pointer; line-height: 1.1;
+}
+.cab-tab:hover { background: var(--wh-booth-hi); }
+.cab-tab .cab-tab-code { font: 700 13px/1.1 var(--cb-font-mono, monospace); letter-spacing: .06em; }
+.cab-tab .cab-tab-name { font-size: 9px; letter-spacing: .02em; color: var(--wh-ink); opacity: .92; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cab-tab.is-on {
+  background: var(--wh-paper); color: var(--wh-paper-ink);
+  border-color: var(--wh-rule); border-bottom-width: 3px;
+  box-shadow: inset 1px 1px 0 #00000055, inset -1px -1px 0 #ffffff55;
+}
+.cab-tab.is-on .cab-tab-name { color: var(--wh-paper-key); opacity: 1; }
+.cab-tab:focus-visible { outline: 2px dotted var(--wh-badge); outline-offset: -4px; }
+.cab-tab.is-on:focus-visible { outline-color: var(--wh-paper-ink); }
+
+/* slips and forms: the house paper, house rule, Win 3.1 bevel */
+.sidecar[data-house] .cab-print,
+.sidecar[data-house] .cab-form {
+  background: var(--wh-paper); color: var(--wh-paper-ink);
+  border: 1px solid var(--wh-edge); border-left: 4px solid var(--wh-rule); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #ffffff55, 2px 2px 0 #00000055;
+}
+.sidecar[data-house="tps"] .cab-print, .sidecar[data-house="tps"] .cab-form { border-left-width: 3px; }
+.sidecar[data-house] .cab-print .cab-type,
+.sidecar[data-house] .cab-form .cab-lab > span,
+.sidecar[data-house] .cab-print .cab-meta { color: var(--wh-paper-key); }
+.sidecar[data-house] .cab-print .cab-label,
+.sidecar[data-house] .cab-print .cab-value { color: var(--wh-paper-ink); }
+.sidecar[data-house] .cab-form input, .sidecar[data-house] .cab-form textarea, .sidecar[data-house] .cab-form select {
+  background: #ffffff; color: #111111; border: 1px solid var(--wh-edge); border-radius: 0;
+  box-shadow: inset 1px 1px 0 #00000044;
+}
+.sidecar[data-house="dx"] .cab-form input, .sidecar[data-house="dx"] .cab-form textarea, .sidecar[data-house="dx"] .cab-form select {
+  background: #000066; color: #ffffff; border-color: #55ffff99; caret-color: #ffff55;
+}
+.sidecar[data-house] .cab-print button, .sidecar[data-house] .cab-form button {
+  background: var(--wh-booth-hi); color: var(--wh-ink); border: 1px solid var(--wh-rule); border-radius: 0;
+}
+.sidecar[data-house] .cab-type-fixed { font: 11px var(--cb-font-mono, monospace); color: var(--wh-paper-key); }
+
+.sidecar[data-house="dx"] .cab-form input::placeholder, .sidecar[data-house="dx"] .cab-form textarea::placeholder { color: #9a9aff; }
+/* word helper strip sits on the www page, not in a booth: CU gold as text is about 3:1 on white, so it reads in CU's dark ink */
+.wh-tog, .wh-ask, .wh-slots .sep { color: #7a4d0c; }
+
+/* ---- DEVOPS_PORT 20261213: the cabinet cabinet, house by house (term-io/ab/cu/dx/tps.css), inside the www booth.
+   Buttons that file something stay the www raised .cab-add in the house fill; the rest is each house's own paper. ---- */
+.sidecar[data-house] .dv-kicker { color: var(--wh-mute); }
+.sidecar[data-house] .dv-toggle, .sidecar[data-house] .dv-era-toggle { color: var(--wh-badge); }
+.sidecar[data-house] .dv-head, .sidecar[data-house] .dv-filed-head { color: var(--wh-mute); }
+.sidecar[data-house] .dv-empty { color: var(--wh-mute); }
+
+/* meta rows: type · label · edit/drop, value under */
+.sidecar[data-house] .dv-meta { background: var(--wh-paper); color: var(--wh-paper-ink); border: 1px solid var(--wh-edge); border-left: 4px solid var(--wh-rule); padding: 2px 10px; box-shadow: 2px 2px 0 #00000055; }
+.sidecar[data-house] .dv-meta .dv-head { color: var(--wh-paper-key); margin: 6px 0 0; }
+.sidecar[data-house] .dv-row { border-bottom-color: var(--wh-edge); }
+.sidecar[data-house] .dv-row:last-child { border-bottom: 0; }
+.sidecar[data-house] .dv-type { color: var(--wh-paper-key); font-family: var(--cb-font-mono, monospace); }
+.sidecar[data-house] .dv-value { font-family: var(--cb-font-mono, monospace); font-size: 12px; }
+.sidecar[data-house] .dv-edit, .sidecar[data-house] .dv-drop { color: var(--wh-paper-key); }
+
+/* the small meta / stamp dialog: a cream card on a dark shade */
+.sidecar[data-house] .dv-modal-card { background: #fbf6e6; color: #22201a; border: 1px solid var(--wh-edge); border-top: 4px solid var(--wh-rule); border-radius: 0; }
+.sidecar[data-house] .dv-modal-title { font-family: Georgia, "Times New Roman", serif; }
+.sidecar[data-house] .dv-modal-card .cab-lab > span { color: var(--wh-paper-key); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.sidecar[data-house] .dv-modal-card input, .sidecar[data-house] .dv-modal-card select {
+  background: #ffffff; color: #111111; border: 1px solid var(--wh-edge); border-radius: 0; box-shadow: inset 1px 1px 0 #00000044;
+}
+.sidecar[data-house] .dv-modal-card .dv-type-fixed { color: var(--wh-paper-key); font-family: var(--cb-font-mono, monospace); }
+.sidecar[data-house] .dv-cancel { color: #4a463a; }
+
+/* the inline note pad (IO / CU / TPS share the house paper) */
+.sidecar[data-house] .dv-pad, .sidecar[data-house] .dv-era-pad { background: var(--wh-paper); color: var(--wh-paper-ink); border: 1px solid var(--wh-edge); border-left: 4px solid var(--wh-rule); box-shadow: 2px 2px 0 #00000055; }
+.sidecar[data-house] .dv-pad input, .sidecar[data-house] .dv-pad textarea,
+.sidecar[data-house] .dv-era-pad input, .sidecar[data-house] .dv-era-pad textarea {
+  background: #ffffff; color: #111111; border: 1px solid var(--wh-edge); border-radius: 0; box-shadow: inset 1px 1px 0 #00000044;
+}
+.sidecar[data-house] .dv-pad-cancel { color: var(--wh-paper-key); }
+
+/* IO: the terminal.io sidecar - cream slips with the green key, tan bag */
+.sidecar[data-house="io"] .dv-slip { background: #fbf6e6; color: #243028; border: 1px solid #c4b898; border-left: 4px solid #c4a574; box-shadow: 2px 2px 0 #00000055; }
+.sidecar[data-house="io"] .dv-slip-title { font-weight: 700; color: #3d6b48; }
+.sidecar[data-house="io"] .dv-slip-meta { color: #6b6450; }
+.sidecar[data-house="io"] .dv-slip .dv-edit, .sidecar[data-house="io"] .dv-slip .dv-drop { color: #3d6b48; }
+
+/* AB: the blotter - handwritten slips on lined paper, legal-tan pad, oxblood KEEP */
+.sidecar[data-house="ab"] .dv-slip {
+  background: repeating-linear-gradient(180deg, #fffef6 0 21px, #b8cfe8 21px 22px);
+  color: #2a2420; border: 1px solid #d8d0bc; border-left: 0; padding: 8px 12px 8px 26px;
+  box-shadow: 2px 3px 0 #00000066; transform: rotate(-0.8deg);
+}
+.sidecar[data-house="ab"] .dv-slip::before { content: ""; position: absolute; top: 0; bottom: 0; left: 18px; border-left: 1px solid #e8a0a0; }
+.sidecar[data-house="ab"] .dv-slip.dv-slip-n2 { transform: rotate(0.6deg); }
+.sidecar[data-house="ab"] .dv-slip.dv-slip-n3 { transform: rotate(-0.3deg); }
+.sidecar[data-house="ab"] .dv-slip-title { font-family: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 21px; line-height: 22px; color: #1c2a6a; }
+.sidecar[data-house="ab"] .dv-slip-body { font-family: "Special Elite", "Courier New", monospace; font-size: 12px; line-height: 22px; margin: 0; }
+.sidecar[data-house="ab"] .dv-slip-meta { font-family: "Special Elite", "Courier New", monospace; color: #6a5a4a; }
+.sidecar[data-house="ab"] .dv-slip .dv-edit, .sidecar[data-house="ab"] .dv-slip .dv-drop { color: #5c1c22; }
+.sidecar[data-house="ab"] .dv-pad { background: #e8d9a8; border: 1px solid #b89a5c; border-left: 4px solid #5c1c22; }
+.sidecar[data-house="ab"] .dv-pad input, .sidecar[data-house="ab"] .dv-pad textarea {
+  background: transparent; border: 0; border-bottom: 1px solid #8a6a3a; box-shadow: none; color: #2a1c10;
+  font-family: "Special Elite", "Courier New", monospace;
+}
+.sidecar[data-house="ab"] .dv-pad .dv-pad-title { font-family: "Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 19px; }
+.sidecar[data-house="ab"] .dv-keep { background: #5c1c22; color: #f4e4d4; }
+.sidecar[data-house="ab"] .dv-pad-cancel { color: #5c1c22; }
+
+/* DX: dev notes - navy note with the yellow rule, yellow mono title, cyan-bordered pad */
+.sidecar[data-house="dx"] .dv-slip { background: #000066; color: #ffffff; border: 1px solid #3a3aaa; border-left: 4px solid #ffff55; font-family: var(--cb-font-mono, "Courier New", monospace); }
+.sidecar[data-house="dx"] .dv-slip-title { color: #ffff55; font-weight: 700; letter-spacing: .04em; }
+.sidecar[data-house="dx"] .dv-slip-meta { color: #55ffff; }
+.sidecar[data-house="dx"] .dv-slip .dv-edit, .sidecar[data-house="dx"] .dv-slip .dv-drop { color: #55ffff; }
+.sidecar[data-house="dx"] .dv-pad { background: #000088; color: #ffffff; border: 1px solid #55ffff; border-left: 4px solid #55ffff; }
+.sidecar[data-house="dx"] .dv-pad input, .sidecar[data-house="dx"] .dv-pad textarea {
+  background: #000066; color: #ffffff; border: 1px solid #55ffff99; box-shadow: none; caret-color: #ffff55; font-family: var(--cb-font-mono, monospace);
+}
+.sidecar[data-house="dx"] .dv-pad input::placeholder, .sidecar[data-house="dx"] .dv-pad textarea::placeholder { color: #9a9aff; }
+.sidecar[data-house="dx"] .dv-pad-cancel { color: #55ffff; }
+.sidecar[data-house="dx"] .dv-meta { background: #000088; color: #ffffff; border-color: #55ffff; border-left-color: #ffff55; }
+.sidecar[data-house="dx"] .dv-meta .dv-head, .sidecar[data-house="dx"] .dv-type, .sidecar[data-house="dx"] .dv-meta .dv-edit, .sidecar[data-house="dx"] .dv-meta .dv-drop { color: #55ffff; }
+.sidecar[data-house="dx"] .dv-label { color: #ffff55; }
+
+/* CU: the loom - gold-bordered box, cream inputs with a gold foot, gold THREAD, dotted gold pins */
+.sidecar[data-house="cu"] .dv-loom { border: 2px solid #c9892d; background: #2c1e0e; }
+.sidecar[data-house="cu"] .dv-loom-label { color: #ffc14a; font-weight: 700; }
+.sidecar[data-house="cu"] .dv-count { color: #c4a070; }
+.sidecar[data-house="cu"] .dv-slot { color: #c4a070; }
+.sidecar[data-house="cu"] .dv-loom input {
+  background: #f7f0dc; color: #2a2010; border: 0; border-bottom: 2px solid #c9892d; border-radius: 0; box-shadow: none; padding: 3px 5px;
+}
+.sidecar[data-house="cu"] .dv-sep { color: #ffc14a; }
+.sidecar[data-house="cu"] .dv-stitch { color: #ffc14a; }
+.sidecar[data-house="cu"] .dv-cork { background: #f7f0dc; color: #2a2010; border: 1px solid #c4b090; border-left: 4px solid #c9892d; padding: 4px 10px; box-shadow: 2px 2px 0 #00000055; }
+.sidecar[data-house="cu"] .dv-cork .dv-head { color: #8a5a18; margin: 4px 0 2px; }
+.sidecar[data-house="cu"] .dv-pin { border-bottom: 1px dotted #c9892d; }
+.sidecar[data-house="cu"] .dv-pin:last-child { border-bottom: 0; }
+.sidecar[data-house="cu"] .dv-pin .dv-sep { color: #c9892d; }
+.sidecar[data-house="cu"] .dv-rel { color: #8a5a18; font-style: italic; }
+.sidecar[data-house="cu"] .dv-end, .sidecar[data-house="cu"] .dv-name { font-weight: 700; }
+.sidecar[data-house="cu"] .dv-name::before { content: "#"; color: #c9892d; margin-right: 1px; }
+.sidecar[data-house="cu"] .dv-unpin { color: #8a5a18; }
+.sidecar[data-house="cu"] .dv-slip { background: #f7f0dc; color: #2a2010; border: 1px solid #c4b090; border-left: 4px solid #c9892d; box-shadow: 2px 2px 0 #00000055; }
+.sidecar[data-house="cu"] .dv-slip-title { font-weight: 700; color: #8a5a18; }
+.sidecar[data-house="cu"] .dv-slip .dv-edit, .sidecar[data-house="cu"] .dv-slip .dv-drop { color: #8a5a18; }
+
+/* TPS: the dashed paper sheet with punch holes, red condensed STAMP, filed dates, the worldline */
+.sidecar[data-house="tps"] .dv-tps-sheet {
+  position: relative; background: #eef0e4; color: #1c1e18; border: 1px dashed #8a8c78; padding: 10px 10px 10px 28px;
+  box-shadow: 2px 3px 0 #00000066;
+}
+.sidecar[data-house="tps"] .dv-tps-sheet::before {
+  content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 9px;
+  background: radial-gradient(circle, #1c1e18 0 3.5px, transparent 4px) 0 0 / 9px 34px repeat-y;
+  opacity: .8;
+}
+.sidecar[data-house="tps"] .dv-tps-mark { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 20px; letter-spacing: .12em; color: #c42820; }
+.sidecar[data-house="tps"] .dv-tps-label, .sidecar[data-house="tps"] .dv-tps-sheet .dv-count { color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-clock {
+  background: #c42820; color: #eef0e4; font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+}
+.sidecar[data-house="tps"] .dv-tps-sheet .dv-stitch { color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-era-toggle {
+  color: #c42820; border-bottom-color: #c42820; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; letter-spacing: .16em;
+}
+.sidecar[data-house="tps"] .dv-era-toggle:hover { color: #1c1e18; border-bottom-color: #1c1e18; }
+.sidecar[data-house="tps"] .dv-era-pad { background: transparent; border: 0; border-top: 1px dashed #8a8c78; box-shadow: none; padding: 8px 0 2px; }
+.sidecar[data-house="tps"] .dv-era-pad input, .sidecar[data-house="tps"] .dv-era-pad textarea {
+  background: #f6f7ee; color: #1c1e18; border: 1px solid #8a8c78; box-shadow: none; font-family: "IBM Plex Mono", "Courier New", monospace; font-size: 12px;
+}
+.sidecar[data-house="tps"] .dv-era-pad .dv-keep, .sidecar[data-house="tps"] .dv-pad .dv-keep {
+  background: #c42820; color: #eef0e4; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+}
+.sidecar[data-house="tps"] .dv-era-pad .dv-pad-cancel { color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-filed { background: #eef0e4; color: #1c1e18; border: 1px dashed #8a8c78; box-shadow: 2px 3px 0 #00000066; }
+.sidecar[data-house="tps"] .dv-filed-head { color: #c42820; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; }
+.sidecar[data-house="tps"] .dv-stamp { border-bottom: 1px dashed #8a8c78; }
+.sidecar[data-house="tps"] .dv-stamp:last-child { border-bottom: 0; }
+.sidecar[data-house="tps"] .dv-stamp-title { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sidecar[data-house="tps"] .dv-stamp-when { color: #c42820; font-family: "IBM Plex Mono", "Courier New", monospace; font-size: 12px; }
+.sidecar[data-house="tps"] .dv-stamp-at { color: #6a6c60; font-family: "IBM Plex Mono", "Courier New", monospace; }
+.sidecar[data-house="tps"] .dv-stamp .dv-edit, .sidecar[data-house="tps"] .dv-stamp .dv-drop { color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-eras .dv-head { color: #eef0e4; }
+.sidecar[data-house="tps"] .dv-era {
+  background: repeating-linear-gradient(180deg, #eef0e4 0 17px, #f4d6d4 17px 18px);
+  color: #1c1e18; border: 1px solid #8a8c78; border-left: 3px solid #c42820; padding: 7px 10px 7px 14px;
+  transform: rotate(-0.6deg); box-shadow: 1px 2px 0 #00000055;
+}
+.sidecar[data-house="tps"] .dv-era.dv-era-n2 { transform: rotate(0.5deg); }
+.sidecar[data-house="tps"] .dv-era.dv-era-n3 { transform: rotate(-0.2deg); }
+.sidecar[data-house="tps"] .dv-era-title { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #c42820; }
+.sidecar[data-house="tps"] .dv-era-code { font-family: "IBM Plex Mono", "Courier New", monospace; font-size: 11px; color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-era-body { font-size: 12px; line-height: 1.35; }
+.sidecar[data-house="tps"] .dv-era-sit, .sidecar[data-house="tps"] .dv-era-when { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-era .dv-edit, .sidecar[data-house="tps"] .dv-era .dv-drop { color: #6a6c60; }
+.sidecar[data-house="tps"] .dv-slip { background: #eef0e4; color: #1c1e18; border: 1px dashed #8a8c78; border-left: 3px solid #c42820; }
+.sidecar[data-house="tps"] .dv-slip-title { font-weight: 700; }
+.sidecar[data-house="tps"] .dv-slip .dv-edit, .sidecar[data-house="tps"] .dv-slip .dv-drop { color: #6a6c60; }

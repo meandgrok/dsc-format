@@ -1,0 +1,17 @@
+/* PHOSPHOR_TERMINAL / elle.gls - Glass Compost under its own terminal skin (phxskin 20261120).
+ * The skin mapping in GC's app.css already sends every color through the roles; this puts back the
+ * terminal bits only GC has: its speaker colors, the cut and branch marks and its lit bar rule
+ * (the CRT haze and rows come from the skin's app image).
+ * GC's house buttons pick the tint here (app.js); BIOS = the blue tint. */
+:root[data-dsc-skin="elle.phx"][data-gc-skin],
+:root[data-dsc-skin="elle.phx"][data-gc-skin] body.bench {
+  --you: var(--phx-hot);
+  --asst: var(--phx-asst);
+  --cut: var(--phx-cut);
+  --branch: var(--phx-branch);
+  --select: var(--phx-select);
+  --glow: var(--phx-glow);
+  --scroll: var(--phx-line);
+  --scroll-hi: var(--phx-dim);
+  --gc-bar-shadow: 0 1px 0 color-mix(in srgb, var(--phx-accent) 25%, transparent);
+}

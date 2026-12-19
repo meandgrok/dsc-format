@@ -1,0 +1,12 @@
+/* PHOSPHOR_TERMINAL / edde.ems - EMS TECH BENCH under PHOSPHOR (phxskin 20261120).
+ * EMS keeps a literal color per paper kind under every skin (book brass, word blue, Strong's red...).
+ * On a terminal those read as stray colors, so each kind becomes the same lit title bar and keeps
+ * its identity in the label ink: one phosphor shade per kind. Everything else comes from _all.css. */
+:root[data-dsc-skin="elle.phx"] {
+  --k-plain: var(--phx-select); --k-plain-mid: var(--phx-chrome); --k-plain-deep: var(--phx-well); --k-plain-ink: var(--phx-hot); --k-plain-kind: var(--phx-accent); --k-plain-glow: var(--phx-glow);
+  --k-word: var(--phx-select); --k-word-mid: var(--phx-chrome); --k-word-deep: var(--phx-well); --k-word-ink: var(--phx-hot); --k-word-kind: var(--phx-branch); --k-word-glow: var(--phx-glow);
+  --k-strong: var(--phx-select); --k-strong-mid: var(--phx-chrome); --k-strong-deep: var(--phx-well); --k-strong-ink: var(--phx-hot); --k-strong-kind: var(--phx-cut); --k-strong-glow: var(--phx-glow);
+  --k-line: var(--phx-select); --k-line-mid: var(--phx-chrome); --k-line-deep: var(--phx-well); --k-line-ink: var(--phx-hot); --k-line-kind: var(--phx-text); --k-line-glow: var(--phx-glow);
+  --k-cab: var(--phx-select); --k-cab-mid: var(--phx-chrome); --k-cab-deep: var(--phx-well); --k-cab-ink: var(--phx-hot); --k-cab-kind: var(--phx-dim); --k-cab-glow: var(--phx-glow);
+  --k-weak: var(--phx-select); --k-weak-mid: var(--phx-chrome); --k-weak-deep: var(--phx-well); --k-weak-ink: var(--phx-hot); --k-weak-kind: var(--phx-asst); --k-weak-glow: var(--phx-glow);
+}

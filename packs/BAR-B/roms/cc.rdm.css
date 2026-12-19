@@ -1,0 +1,12 @@
+/* BAR-B.dsc / roms/cc.rdm.css - ROSEDOC MED. Roles carry the look; this only keeps the white parts readable at night.
+ * Night: role-ink is pearl (the app is dark magenta), but the avatar tile, Files button, dialogs and pop-ups stay white,
+ * so their ink goes back to berry there. */
+:root[data-dsc-skin][data-dsc-tint="night"] :is(.conn-mark, .shelf-toggle, .med-modal, .link-pop, .shelf-recent) {
+  --med-ink: var(--brb-ink);
+  --med-mute: var(--brb-ink-mute);
+  --med-mute-hi: var(--brb-ink-mute);
+  color: var(--brb-ink);
+}
+
+/* small pink labels are text, so they take the text-strength pink (the mark pink is for rings and big marks) */
+:root[data-dsc-skin] .shelf-here .shelf-h { color: var(--brb-hot-text); }

@@ -1,0 +1,93 @@
+/* BAR-B.dsc / roms/cc.dbx.css - DATBOX: the saved/undo toast becomes a gold-rimmed hang-tag with a punched hole, and the
+ * pencil gives one little pulse. Roles carry the colors and the gloss; this only adds what a role can't (a shape, a drop).
+ * Night: the card, cabinet and dialogs stay white, so their ink is put back to berry inside them.
+ * Hot: everything is pink, so nothing needs putting back; the toast is the one light sheet, with its own ink. */
+
+/* ---- the toast: a hang-tag. ::before is the champagne rim, ::after the tag with its eyelet; the drop-shadow is on the
+ * element so the cut corners keep it. The eyelet shows the drawer color, so it reads as punched through. ---- */
+:root[data-dsc-skin] .cab-sec-note {
+  --brb-tag-rim: #E8D5A3;
+  --brb-tag-fill: var(--brb-toast);
+  position: relative;
+  isolation: isolate;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 7px 12px 7px 32px;
+  background: none;
+  color: var(--brb-toast-ink);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, #3B1A2C 14%, transparent)) drop-shadow(0 6px 8px color-mix(in srgb, var(--brb-drop) 100%, transparent));
+  font: 700 12px var(--dex-role-font-label);
+  transform-origin: 14px 0;
+  animation: brb-drop 320ms cubic-bezier(.3, 1.2, .5, 1) both;
+}
+:root[data-dsc-skin] .cab-sec-note::before,
+:root[data-dsc-skin] .cab-sec-note::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+:root[data-dsc-skin] .cab-sec-note::before {
+  inset: 0;
+  background: var(--brb-tag-rim);
+  clip-path: polygon(11px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+}
+:root[data-dsc-skin] .cab-sec-note::after {
+  inset: 1.5px;
+  background:
+    radial-gradient(circle at 14px 50%, var(--dex-role-cab) 0 3.4px, #C9A86A 3.5px 5.2px, transparent 5.4px),
+    linear-gradient(180deg, color-mix(in srgb, #FFFFFF 70%, var(--brb-tag-fill)) 0%, var(--brb-tag-fill) 55%);
+  clip-path: polygon(10px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+:root[data-dsc-skin] .cab-sec-note.is-err {
+  --brb-tag-rim: color-mix(in srgb, var(--brb-bad) 55%, #E8D5A3);
+  --brb-tag-fill: var(--brb-toast-wash);
+  color: var(--brb-toast-ink);
+}
+:root[data-dsc-skin] .cab-sec-undo {
+  background: #FFFFFF;
+  color: var(--brb-toast-ink);
+  border: 1.5px solid color-mix(in srgb, var(--brb-toast-ink) 16%, #E8D5A3);
+  border-radius: 12px;
+  box-shadow: var(--brb-gloss-sm);
+}
+:root[data-dsc-skin] .cab-sec-undo:hover,
+:root[data-dsc-skin] .cab-sec-undo:focus-visible { background: var(--brb-toast-wash); color: var(--brb-toast-ink); }
+
+/* ---- the pencil: one small pulse when you reach for it ---- */
+:root[data-dsc-skin] .cab-fold-head .cab-sec-btn:hover .ico,
+:root[data-dsc-skin] .cab-fold-head .cab-sec-btn:focus-visible .ico {
+  animation: brb-pulse 220ms ease-in-out 1;
+}
+
+/* ---- the selection tab: its counts and marks read berry on it in every row and tint ---- */
+:root[data-dsc-skin] .col .it.on { --dbx-mute: var(--brb-ink-mute); }
+
+/* ---- hot: the stamp's small date line is pearl on pink, so it drops the rom's 85% fade to stay AA ---- */
+:root[data-dsc-skin][data-dsc-tint="hot"] .rv-stamp small { opacity: 1; }
+
+/* ---- night: white surfaces keep berry ink ----
+ * role-ink/mute follow the dark app (pearl), so inside the white card, active column, pop-ups and dialogs the rom's own
+ * ink tokens are put back to berry. (DATBOX rules read var(--dbx-ink) where they are used, so a re-declare here reaches them.) */
+:root[data-dsc-skin][data-dsc-tint="night"] :is(#card, .col.act, #menu, #ctx, dialog, #binsheet) {
+  --dbx-panel: var(--brb-card);
+  --dex-paper: var(--brb-paper);
+  --dex-paper-deep: var(--brb-paper-deep);
+  --dbx-ink: var(--brb-ink);
+  --dbx-mute: var(--brb-ink-mute);
+  --dbx-edge: color-mix(in srgb, var(--brb-ink) 22%, #FFFFFF);
+  --dbx-edge-soft: color-mix(in srgb, var(--brb-ink) 10%, #FFFFFF);
+  --dbx-hover: color-mix(in srgb, var(--brb-hot) 12%, transparent);
+  --dbx-act-ink: var(--brb-ink-mute);
+  color: var(--brb-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-dsc-skin] .cab-sec-note { animation: none; }
+  :root[data-dsc-skin] .cab-fold-head .cab-sec-btn:hover .ico,
+  :root[data-dsc-skin] .cab-fold-head .cab-sec-btn:focus-visible .ico { animation: none; }
+}

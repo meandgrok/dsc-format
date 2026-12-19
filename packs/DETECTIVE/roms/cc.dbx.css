@@ -1,0 +1,4 @@
+/* DETECTIVE / cc.dbx - retired (skinroles 20261119).
+ * DATBOX now paints its columns, card, cabinet, slips, pins and stamps from the shared
+ * --dex-role-* answers (its app.css maps every --dbx-* token to them), so DETECTIVE says all it
+ * needs in its role answers (roms/_all.css). */
